@@ -1,0 +1,78 @@
+/*
+ * Bangla typography. Applies only to elements whose language is Bangla (:lang(bn)), so English is untouched.
+ *
+ * Bangla stacks vowel signs above and below the line and joins consonants into conjuncts. The English display
+ * settings (leading as tight as 0.95, negative tracking, wide-tracked small caps labels) clip those marks and
+ * pull conjuncts apart. These rules are unlayered on purpose: they win over the layered Tailwind utilities
+ * (leading-*, tracking-*) without needing !important.
+ *
+ * The Bengali fonts themselves (Noto Sans / Serif Bengali) are loaded in app/layout.js and sit in the font stacks
+ * (--font-display, --font-serif, --font-mono in globals.css), so they are used wherever Bangla letters appear.
+ */
+
+/* No tracking: letter-spacing breaks joined letters. */
+*:lang(bn) {
+  letter-spacing: normal;
+}
+
+/* Headings and display type: room for the marks above and below the line. */
+h1:lang(bn),
+h2:lang(bn),
+h3:lang(bn),
+h4:lang(bn),
+.h-display:lang(bn),
+.h-light:lang(bn) {
+  line-height: 1.4;
+}
+
+/* Running text. */
+p:lang(bn),
+li:lang(bn),
+dt:lang(bn),
+blockquote:lang(bn),
+dd:lang(bn):not(.leading-none),
+.prose:lang(bn) {
+  line-height: 1.85;
+}
+
+/* The article lead and the dark "takeaways" callout use display sizes: slightly tighter than body, still generous. */
+.prose-lead:lang(bn),
+.prose-lead:lang(bn) > p {
+  line-height: 1.75;
+}
+
+/* Small uppercase mono labels: uppercase means nothing in Bangla and tracking hurts, so drop both and give the line room. */
+.label:lang(bn) {
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.7;
+  font-size: 0.8125rem;
+  /* The English label font is monospaced, and its wide space character leaves big gaps between Bangla words. */
+  font-family: var(--font-bn-sans), var(--font-display), sans-serif;
+}
+
+/* Buttons, pills and links keep their box height; just make sure the text is not clipped inside it. */
+a:lang(bn),
+button:lang(bn),
+label:lang(bn),
+input:lang(bn),
+select:lang(bn),
+textarea:lang(bn) {
+  line-height: 1.5;
+}
+
+/* Bangla runs a little smaller than Latin at the same size: lift long-form reading text a touch. */
+.prose:lang(bn) {
+  font-size: 1.25rem;
+}
+@media (max-width: 640px) {
+  .prose:lang(bn) {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Small caps / first-line styling is a Latin idea; switch it off. */
+.prose-lead:lang(bn) > p:first-child::first-line {
+  font-variant-caps: normal;
+  letter-spacing: normal;
+}
