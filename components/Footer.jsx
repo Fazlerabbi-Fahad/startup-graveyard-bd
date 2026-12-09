@@ -32,6 +32,12 @@ export function Footer() {
                 {ui.footer.about}
               </Link>
             </li>
+            {/* English only for now. */}
+            <li>
+              <Link href="/risk-checker" className="inline-flex min-h-11 items-center hover:text-accent">
+                {ui.footer.riskChecker}
+              </Link>
+            </li>
             {/* The contact form exists in English only for now. */}
             <li>
               <Link href="/contact?topic=suggestion" className="inline-flex min-h-11 items-center hover:text-accent">

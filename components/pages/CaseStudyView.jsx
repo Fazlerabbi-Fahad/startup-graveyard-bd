@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getCaseStudy, listCaseStudies, publicApiUrl } from '@/lib/api';
 import { excerpt, formatDate, isoDate } from '@/lib/format';
 import { getUi, hasBangla, label, localePath, localizeCaseStudy } from '@/lib/i18n';
-import { SITE_NAME, absoluteUrl } from '@/lib/site';
+import { SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
 import { buildFaq, caseStudyTitle, pickRelated, quickAnswer, shortName } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { RemoteImage, Logo } from '@/components/RemoteImage';
@@ -50,7 +50,7 @@ export async function caseStudyMetadata(lang, slug) {
     ...(untranslatedBn ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: 'article',
-      siteName: SITE_NAME,
+      siteName: SITE_NAME_FULL,
       title,
       description,
       url: path,
@@ -145,8 +145,8 @@ export async function CaseStudyView({ lang = 'en', slug }) {
           inLanguage: lang,
           datePublished: isoDate(cs.publishedAt),
           dateModified: isoDate(cs.updatedAt),
-          author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
-          publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+          author: { '@type': 'Organization', name: SITE_NAME_FULL, url: absoluteUrl('/') },
+          publisher: { '@type': 'Organization', name: SITE_NAME_FULL, url: absoluteUrl('/') },
           mainEntityOfPage: { '@type': 'WebPage', '@id': url },
           image: [absoluteUrl(`${englishHref}/opengraph-image`)],
           about: { '@type': 'Organization', name: cs.name },
@@ -322,6 +322,13 @@ export async function CaseStudyView({ lang = 'en', slug }) {
 
             {/* End of article */}
             <div className="mt-24 max-w-[68ch] space-y-16">
+              {/* The risk checker is English only for now. */}
+              <p className="rounded-3xl bg-surface p-6 font-display text-lg sm:p-8">
+                {ui.cs.riskCta}{' '}
+                <Link href="/risk-checker" hrefLang="en" className="link font-semibold">
+                  {ui.cs.riskCtaLink}
+                </Link>
+              </p>
               <ShareButtons url={url} title={lang === 'bn' ? title : `${cs.name}: why it failed`} />
               <CorrectionForm apiUrl={publicApiUrl()} slug={cs.slug} name={L.name.text} />
               <Undertakers compact lang={lang} />

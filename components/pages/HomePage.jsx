@@ -78,6 +78,11 @@ export async function HomePage({ lang = 'en' }) {
             {h.browseAll}
             <Icon name="arrowRight" className="size-4" />
           </Link>
+          {/* The risk checker is English only for now. */}
+          <Link href="/risk-checker" hrefLang="en" className="inline-flex min-h-11 items-center gap-2 self-start font-display text-muted hover:text-accent">
+            {h.riskChecker}
+            <Icon name="arrowRight" className="size-4 shrink-0" />
+          </Link>
         </div>
       </section>
 

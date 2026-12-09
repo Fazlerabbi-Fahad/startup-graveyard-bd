@@ -15,7 +15,9 @@ function useLinks() {
     ui,
     links: [
       { href: localePath(lang, '/case-studies'), label: ui.nav.caseStudies },
-      { href: localePath(lang, '/about'), label: ui.nav.about },
+      // English only for now, so the same URL in both languages.
+      { href: '/risk-checker', label: ui.nav.riskChecker },
+      // { href: localePath(lang, '/about'), label: ui.nav.about },
     ],
   };
 }
@@ -32,7 +34,7 @@ export function NavLinks() {
             <Link
               href={l.href}
               aria-current={active ? 'page' : undefined}
-              className={`inline-flex h-11 items-center rounded-full px-4 text-[0.95rem] font-medium transition-colors ${
+              className={`inline-flex h-11 items-center rounded-full px-4 text-[0.95rem] font-medium whitespace-nowrap transition-colors ${
                 active ? 'text-accent' : 'text-muted hover:text-ink'
               }`}
             >

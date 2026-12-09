@@ -16,7 +16,7 @@ export const metadata = {
   title: { absolute: `Privacy Policy | ${SITE_NAME_FULL}` },
   description: DESCRIPTION,
   alternates: { canonical: '/privacy-policy' },
-  openGraph: { type: 'website', title: `Privacy Policy | ${SITE_NAME_FULL}`, description: DESCRIPTION, url: '/privacy-policy' },
+  openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: `Privacy Policy | ${SITE_NAME_FULL}`, description: DESCRIPTION, url: '/privacy-policy' },
   robots: { index: true, follow: true },
 };
 
