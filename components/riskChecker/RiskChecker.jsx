@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { EXAMPLES, INPUT_ORDER, hasAnswers, matchCases, parseAnswers, serializeAnswers } from '@/lib/riskChecker/match.mjs';
+import { EXAMPLES, hasAnswers, keepKnownAnswers, matchCases, parseAnswers, serializeAnswers } from '@/lib/riskChecker/match.mjs';
 import { Icon } from '@/components/Icons';
 
 const h2 = 'font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-extrabold tracking-tight';
@@ -32,6 +32,9 @@ export function RiskChecker({ data }) {
     setAnswers(parseAnswers(window.location.search, data));
     setReady(true);
   }, [data]);
+
+  // An example may name an option that was since removed in the admin: ignore that option.
+  const examples = useMemo(() => EXAMPLES.map((ex) => ({ ...ex, answers: keepKnownAnswers(ex.answers, data) })).filter((ex) => hasAnswers(ex.answers)), [data]);
 
   const query = serializeAnswers(answers);
   const result = useMemo(() => matchCases(answers, data), [answers, data]);
@@ -81,6 +84,15 @@ export function RiskChecker({ data }) {
 
   const answered = hasAnswers(answers);
 
+  // Only when the API couldn't be reached during the build; the next refresh fills the page in.
+  if (!data.cases.length) {
+    return (
+      <p role="status" className="mt-12 max-w-[62ch] rounded-3xl bg-surface p-6 font-serif text-lg leading-relaxed sm:p-10">
+        The risk checker is being updated. Please try again in a little while.
+      </p>
+    );
+  }
+
   return (
     <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16">
       {/* ── Questions ── */}
@@ -92,7 +104,7 @@ export function RiskChecker({ data }) {
         <div>
           <p className="label mb-3">Try an example</p>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLES.map((ex) => (
+            {examples.map((ex) => (
               <button key={ex.id} type="button" onClick={() => setAnswers(ex.answers)} className={`${pillBtn} bg-surface hover:bg-ink hover:text-paper`}>
                 {ex.label}
               </button>
@@ -101,8 +113,9 @@ export function RiskChecker({ data }) {
         </div>
 
         <div className="mt-10 space-y-8">
-          {INPUT_ORDER.map((input) => {
-            const { label, options } = data.inputs[input];
+          {/* Question order is set in the admin, and arrives as the order of these keys. */}
+          {Object.entries(data.inputs).map(([input, { label, options }]) => {
+            if (!Object.keys(options).length) return null;
             const chosen = answers[input] ?? [];
             return (
               <fieldset key={input}>
@@ -150,14 +163,14 @@ export function RiskChecker({ data }) {
           What the archive shows
         </h2>
         <div aria-live="polite">
-          {!result.answered ? <EmptyState onPick={setAnswers} /> : <Results result={result} data={data} />}
+          {!result.answered ? <EmptyState examples={examples} onPick={setAnswers} /> : <Results result={result} data={data} />}
         </div>
       </section>
     </div>
   );
 }
 
-function EmptyState({ onPick }) {
+function EmptyState({ examples, onPick }) {
   return (
     <div className="mt-6 rounded-3xl bg-surface p-6 sm:p-10">
       <p className="font-display text-2xl font-extrabold tracking-tight">Nothing chosen yet</p>
@@ -165,7 +178,7 @@ function EmptyState({ onPick }) {
         Pick an example to see how it works, or choose the answers that describe your idea. Results appear here as you go.
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
-        {EXAMPLES.map((ex) => (
+        {examples.map((ex) => (
           <button key={ex.id} type="button" onClick={() => onPick(ex.answers)} className={`${pillBtn} bg-paper hover:bg-ink hover:text-paper`}>
             {ex.label}
           </button>

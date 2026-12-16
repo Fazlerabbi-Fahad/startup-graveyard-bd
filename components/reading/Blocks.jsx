@@ -155,12 +155,12 @@ export function ReasonCards({ reasons = [], lang = 'en' }) {
 export function Lessons({ lessons = [], lang = 'en' }) {
   const ui = getUi(lang);
   return (
-    <div className="rounded-3xl bg-ink p-7 text-paper sm:p-10">
-      <p className="label !text-paper/70">{ui.cs.takeaways}</p>
+    <div className="rounded-3xl bg-surface p-7 sm:p-10">
+      <p className="label">{ui.cs.takeaways}</p>
       <ol className="mt-6 space-y-6">
         {lessons.map((l, i) => (
           <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 sm:grid-cols-[3rem_1fr]">
-            <span className="font-mono text-lg font-medium text-[var(--lesson-num)] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <span className="font-mono text-lg font-medium text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
             <p className="font-display text-[1.25rem] leading-snug font-semibold tracking-tight text-balance sm:text-[1.4rem]">
               <Txt value={l} />
             </p>

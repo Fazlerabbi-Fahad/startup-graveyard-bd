@@ -1,4 +1,5 @@
-// Shape of data/risk-tags.json, the data behind /risk-checker.
+// The data behind /risk-checker, as returned by getRiskCheckerData() in lib/api.js.
+// It is edited in the admin and served by bdgy-api (GET /public/risk-checker).
 // The project is JavaScript; these types are used through JSDoc in match.mjs (editors pick them up).
 // validateRiskData() in match.mjs enforces the cross-references TypeScript can't (tags and themes that must exist).
 

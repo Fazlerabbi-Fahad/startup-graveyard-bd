@@ -13,8 +13,6 @@
   --on-accent: #f6f3ee;
   --rule: #ddd6cb; /* non-text separators only */
   --focus: #006a4e;
-  /* Lessons callout is inverted (paper on ink), so it borrows the other theme's accent (5.6:1). */
-  --lesson-num: #3fa37e;
   color-scheme: light;
 }
 
@@ -27,7 +25,6 @@
   --on-accent: #121311;
   --rule: #2c2d29;
   --focus: #3fa37e;
-  --lesson-num: #006a4e; /* 5.3:1 on the light callout */
   color-scheme: dark;
 }
 

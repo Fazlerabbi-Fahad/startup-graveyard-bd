@@ -1,17 +1,10 @@
-import riskData from '@/data/risk-tags.json';
-import { getAllPublishedSafe, REVALIDATE_SECONDS } from '@/lib/api';
-import { filterPublished, validateRiskData } from '@/lib/riskChecker/match.mjs';
+import { getRiskCheckerData } from '@/lib/api';
 import { SITE_NAME, SITE_NAME_FULL } from '@/lib/site';
 import { RiskChecker } from '@/components/riskChecker/RiskChecker';
 
 // English only for now, like /contact (not in isMirrored, so no language toggle).
 
-// Fail `next build` on bad data: every tag must be a real option and every risk theme must exist.
-const problems = validateRiskData(riskData);
-if (problems.length) {
-  throw new Error(`data/risk-tags.json failed validation:\n- ${problems.join('\n- ')}`);
-}
-
+// Static, refreshed hourly and on demand (POST /api/revalidate-risk-checker, and /api/revalidate for case studies).
 export const revalidate = 3600;
 
 export const metadata = {
@@ -22,10 +15,7 @@ export const metadata = {
 };
 
 export default async function RiskCheckerPage() {
-  // Same source as the sitemap and case-study pages: the API's list of published case studies.
-  // Cached and revalidated like every other API call (hourly, and on demand when something is published).
-  const published = await getAllPublishedSafe();
-  const data = filterPublished(riskData, published.map((p) => p.slug));
+  const data = await getRiskCheckerData();
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 sm:pt-20">

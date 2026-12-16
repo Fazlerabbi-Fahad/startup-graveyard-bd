@@ -28,7 +28,7 @@ The API only returns **published** case studies. To get something to read, run `
 | `API_URL` | `https://api.example.com/api` | bdgy-api base URL **including `/api`**. Pages fetch from it on the server. It's also passed to the browser for the view counter and the correction form, which call the API directly so its per-IP rate limits see the reader's real IP. |
 | `NEXT_PUBLIC_SITE_URL` | `https://example.com` | Canonical URLs, sitemap, Open Graph and JSON-LD. No trailing slash. |
 | `NEXT_PUBLIC_GA_ID` | `G-XXXXXXXXXX` | GA4 measurement ID. GA loads **only in production builds**, and only when this is set. |
-| `REVALIDATE_SECRET` | long random string | Must equal `REVALIDATE_SECRET` in bdgy-api. Protects `POST /api/revalidate`. |
+| `REVALIDATE_SECRET` | long random string | Must equal `REVALIDATE_SECRET` in bdgy-api. Protects `POST /api/revalidate` and `POST /api/revalidate-risk-checker`. |
 
 `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them.
 
