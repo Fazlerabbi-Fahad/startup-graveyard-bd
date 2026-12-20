@@ -11,7 +11,8 @@ export function CaseStudyCard({ cs, headingLevel = 'h3', reveal = true, lang = '
   const g = cs.atAGlance ?? {};
   const text = cardText(cs, lang);
   const meta = [g.sector ? label(ui, 'sectors', g.sector) : null, yearsSpan(g, lang === 'bn' ? ui : undefined)].filter(Boolean).join(' · ');
-  const reasons = [...new Set((cs.failureReasons ?? []).map((r) => r.category))].slice(0, 2);
+  // The archive sends `causes` (category and weight, no long text); other lists pass the API document.
+  const reasons = [...new Set((cs.causes ?? cs.failureReasons ?? []).map((r) => r.category))].slice(0, 2);
 
   return (
     <article

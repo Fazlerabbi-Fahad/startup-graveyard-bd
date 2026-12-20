@@ -78,7 +78,7 @@ Notes:
 app/
   layout.js                  fonts (next/font), theme provider, header/footer, GA4 (production only)
   page.js                    home: hero + search, the numbers, why they died, latest, sectors, disclaimer
-  case-studies/page.js       archive: URL-driven filters, grid, "Load more" (server action in actions.js)
+  case-studies/page.js       archive: sector × cause heatmap, URL-driven filters, grid, "Load more" (all filtered in the browser)
   case-studies/[slug]/       reading page, per-article OG image
   about/page.js, not-found.js, error.js
   api/revalidate/route.js    on-demand ISR endpoint for bdgy-api
@@ -86,12 +86,12 @@ app/
 components/
   reading/                   progress bar, TOC (desktop + mobile), Markdown, blocks (at a glance,
                              timeline, reason cards, lessons, sources), correction form, share, prev/next, view ping
-  archive/                   filter bar (bottom sheet on phones), results + load more
+  archive/                   heatmap, filter bar (bottom sheet on phones), results + load more
   Motion.jsx                 GSAP reveals (JS-applied, below the fold only; fade-only under reduced motion)
   ReasonIcon.jsx             one line icon per failure category
 lib/
   api.js                     server-side API client (cached, tagged, resilient at build time)
-  site.js, format.js, filters.js, og.js
+  site.js, format.js, filters.js, heatmap.mjs, og.js
 ```
 
 ### Design and accessibility notes

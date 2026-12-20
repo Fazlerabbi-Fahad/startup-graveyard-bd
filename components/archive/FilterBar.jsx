@@ -1,8 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import { toQueryString } from '@/lib/filters';
+import { useEffect, useRef, useState } from 'react';
 import { label } from '@/lib/i18n';
 import { useUi } from '@/lib/i18n/useUi';
 import { Icon } from '../Icons';
@@ -12,32 +10,22 @@ const GROUPS = { sectors: 'sectors', failureCategories: 'categories', cities: 'c
 
 /**
  * Filters are the URL. Desktop: inline row. Phones: search stays inline, the rest open in a bottom sheet.
- * The path is kept as it is, so a reader on /bn/case-studies stays in Bangla.
  */
-export function FilterBar({ filters, taxonomies, years, autoFocusSearch = false }) {
-  const router = useRouter();
-  const pathname = usePathname();
+export function FilterBar({ filters, taxonomies, years, pending, onApply: apply, autoFocusSearch = false }) {
   const { ui } = useUi();
   const t = ui.filters;
   const SELECTS = [
     { key: 'sector', label: t.sector, all: t.allSectors, from: 'sectors' },
-    { key: 'reason', label: t.reason, all: t.anyReason, from: 'failureCategories' },
+    { key: 'cause', label: t.reason, all: t.anyReason, from: 'failureCategories' },
     { key: 'city', label: t.city, all: t.allCities, from: 'cities' },
     { key: 'year', label: t.year, all: t.anyYear, from: 'years' },
   ];
-  const [pending, startTransition] = useTransition();
   const [q, setQ] = useState(filters.q ?? '');
   const [sheetOpen, setSheetOpen] = useState(false);
   const sheetRef = useRef(null);
   const searchRef = useRef(null);
   const options = { ...taxonomies, years };
   const activeCount = SELECTS.filter((s) => filters[s.key]).length;
-
-  const apply = (next) => {
-    startTransition(() => {
-      router.replace(`${pathname}${toQueryString(next)}`, { scroll: false });
-    });
-  };
 
   // Debounced search.
   useEffect(() => {
