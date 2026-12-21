@@ -17,7 +17,7 @@ function ToggleLink({ pathname, search }) {
       lang={t.lang}
       aria-label={t.aria}
       title={t.aria}
-      className="tap inline-flex items-center rounded-full px-3 font-display text-[0.92rem] font-semibold text-muted transition-colors hover:bg-surface hover:text-ink"
+      className="tap inline-flex shrink-0 items-center rounded-full px-2 text-small sm:px-3 font-medium text-muted transition-colors hover:bg-surface hover:text-ink"
     >
       {t.label}
     </Link>

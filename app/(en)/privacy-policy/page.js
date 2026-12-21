@@ -20,7 +20,7 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-const h2 = 'font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-extrabold tracking-tight scroll-mt-28';
+const h2 = 'text-h2 scroll-mt-28';
 
 const SECTIONS = [
   ['who-we-are', 'Who we are'],
@@ -70,8 +70,8 @@ export default function PrivacyPolicyPage() {
     <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 sm:pt-20">
       <header className="max-w-4xl">
         <p className="label">Privacy</p>
-        <h1 className="h-display mt-6 text-balance">Privacy Policy</h1>
-        <p className="mt-6 label">
+        <h1 className="mt-6 text-h1 text-balance">Privacy Policy</h1>
+        <p className="meta mt-6">
           Last updated <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED}</time>
         </p>
       </header>
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
           <p id="toc-title" className="label mb-3">
             On this page
           </p>
-          <ol className="grid gap-1 text-[0.95rem]">
+          <ol className="grid gap-1 text-small">
             {SECTIONS.map(([id, title]) => (
               <li key={id}>
                 <a href={`#${id}`} className="inline-flex min-h-9 items-center text-muted hover:text-accent">
@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
         </nav>
 
         <div className="max-w-[68ch] space-y-16">
-          <p className="prose prose-lead !text-[1.3rem]">
+          <p className="prose prose-lead">
             The short version: we collect very little. You can read the whole site without an account. We only get your name or email if you
             type them into a form, and we never sell your data.
           </p>

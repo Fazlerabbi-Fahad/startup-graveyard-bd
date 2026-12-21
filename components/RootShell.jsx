@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, JetBrains_Mono, Newsreader, Noto_Sans_Bengali, Noto_Serif_Bengali } from 'next/font/google';
+import { Noto_Sans_Bengali, Roboto } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { ThemeProvider } from 'next-themes';
 import { Header } from '@/components/Header';
@@ -8,14 +8,14 @@ import { getUi } from '@/lib/i18n';
 import '@/app/globals.css';
 import '@/app/bangla.css';
 
-const bricolage = Bricolage_Grotesque({ subsets: ['latin', 'latin-ext'], variable: '--font-bricolage', display: 'swap' });
-const newsreader = Newsreader({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], variable: '--font-newsreader', display: 'swap' });
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
-// Bengali fonts: only downloaded when Bangla glyphs actually appear (unicode-range), so no preload.
-const bnSerif = Noto_Serif_Bengali({ subsets: ['bengali'], variable: '--font-bn-serif', display: 'swap', preload: false });
+// Weights match --font-weight-* in globals.css. Italic is rare, so it is separate: 400 only, and fetched only when used.
+// Both register as the family "Roboto", so --font-sans covers the italic too.
+const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-sans', display: 'swap' });
+const robotoItalic = Roboto({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-sans-italic', display: 'swap', preload: false });
+// Roboto has no Bangla letters. This font is only downloaded when they appear (unicode-range), so no preload.
 const bnSans = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-bn-sans', display: 'swap', preload: false });
 
-const fontVars = [bricolage, newsreader, jetbrains, bnSerif, bnSans].map((f) => f.variable).join(' ');
+const fontVars = [roboto, robotoItalic, bnSans].map((f) => f.variable).join(' ');
 
 /**
  * The <html> document shared by both languages. Each language has its own root layout (app/(en) and app/(bn)/bn),

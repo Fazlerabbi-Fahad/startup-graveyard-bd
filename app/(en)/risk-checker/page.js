@@ -21,8 +21,8 @@ export default async function RiskCheckerPage() {
     <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 sm:pt-20">
       <header className="max-w-4xl">
         <p className="label">Risk checker</p>
-        <h1 className="h-display mt-6 text-balance">Check your idea against past failures</h1>
-        <p className="mt-6 max-w-[62ch] font-serif text-xl leading-relaxed text-muted">
+        <h1 className="mt-6 text-h1 text-balance">Check your idea against past failures</h1>
+        <p className="mt-6 max-w-measure text-body text-muted">
           Answer six quick questions about the startup you’re building. We’ll show you the failed Bangladeshi startups in this archive that
           looked most like it, the business risks they ran into, and the questions worth answering before you launch.
         </p>

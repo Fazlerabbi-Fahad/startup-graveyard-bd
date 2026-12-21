@@ -14,7 +14,7 @@ export function Section({ id, index, title, children, className = '', lang = 'en
         <span className="label shrink-0 tabular-nums" aria-hidden="true">
           {String(index).padStart(2, '0')}
         </span>
-        <h2 id={`${id}-title`} className="font-display text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.08] font-extrabold tracking-tight text-balance">
+        <h2 id={`${id}-title`} className="text-h2 text-balance">
           {title}
           <a
             href={`#${id}`}
@@ -74,7 +74,7 @@ export function AtAGlance({ g = {}, lang = 'en' }) {
         {rows.map(([rowLabel, value, wide]) => (
           <div key={rowLabel} className={wide ? 'col-span-2' : ''}>
             <dt className="label">{rowLabel}</dt>
-            <dd className="mt-1 font-display text-[1.05rem] leading-snug font-medium">{value ?? <Unknown ui={ui} />}</dd>
+            <dd className="mt-1 text-body font-medium">{value ?? <Unknown ui={ui} />}</dd>
           </div>
         ))}
       </dl>
@@ -94,7 +94,7 @@ export function ReasonTags({ reasons = [], lang = 'en' }) {
           <li key={c}>
             <Link
               href={reasonHref(c, lang)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 font-mono text-[0.78rem] tracking-[0.04em] transition-colors hover:bg-accent hover:text-on-accent"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-small transition-colors hover:bg-accent hover:text-on-accent"
             >
               <ReasonIcon category={c} className="size-4" />
               {label(ui, 'categories', c)}
@@ -118,7 +118,7 @@ export function Timeline({ items = [], lang = 'en' }) {
             {t.month ? `${ui.monthsShort[t.month - 1]} ` : ''}
             {t.year}
           </p>
-          <p className="mt-1 font-serif text-[1.1rem] leading-relaxed">
+          <p className="mt-1 text-body">
             <Txt value={t.event} />
           </p>
         </li>
@@ -134,14 +134,14 @@ export function ReasonCards({ reasons = [], lang = 'en' }) {
     <ul className="mb-10 grid grid-cols-[minmax(0,1fr)] gap-3">
       {reasons.map((r, i) => (
         <li key={`${r.category}-${i}`} className="min-w-0 rounded-2xl bg-surface p-5 sm:p-6">
-          <p className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
+          <p className="flex items-center gap-2.5 text-h4">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paper text-accent">
               <ReasonIcon category={r.category} className="size-[1.1rem]" />
             </span>
             {label(ui, 'categories', r.category)}
           </p>
           {r.summary?.text && (
-            <p className="mt-3 font-serif text-[1.075rem] leading-relaxed break-words">
+            <p className="mt-3 text-body break-words">
               <Txt value={r.summary} />
             </p>
           )}
@@ -160,8 +160,8 @@ export function Lessons({ lessons = [], lang = 'en' }) {
       <ol className="mt-6 space-y-6">
         {lessons.map((l, i) => (
           <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 sm:grid-cols-[3rem_1fr]">
-            <span className="font-mono text-lg font-medium text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-            <p className="font-display text-[1.25rem] leading-snug font-semibold tracking-tight text-balance sm:text-[1.4rem]">
+            <span className="text-h4 text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <p className="text-h4 text-balance">
               <Txt value={l} />
             </p>
           </li>
@@ -181,20 +181,20 @@ export function Sources({ sources = [], lastVerifiedAt, lang = 'en' }) {
           const meta = [s.publisher, formatLooseDate(s.date, ui.months)].filter(Boolean).join(' · ');
           return (
             <li key={`${s.url}-${i}`} className="grid grid-cols-[2rem_1fr] gap-2">
-              <span className="font-mono text-sm text-muted tabular-nums">{i + 1}.</span>
+              <span className="text-small text-muted tabular-nums">{i + 1}.</span>
               <div>
                 {/* Source titles stay as published (usually English). */}
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="link font-serif text-[1.075rem] leading-snug break-words">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="link text-body break-words">
                   {s.title}
                   <span className="sr-only">{ui.opensInNewTab}</span>
                 </a>
-                {meta && <p className="label mt-1 normal-case">{meta}</p>}
+                {meta && <p className="meta mt-1">{meta}</p>}
               </div>
             </li>
           );
         })}
       </ol>
-      {lastVerifiedAt && <p className="label mt-6">{ui.cs.factsVerified(lastVerifiedAt)}</p>}
+      {lastVerifiedAt && <p className="meta mt-6">{ui.cs.factsVerified(lastVerifiedAt)}</p>}
     </div>
   );
 }
@@ -210,14 +210,14 @@ export function Competitors({ competitors = [], lang = 'en' }) {
               href={c.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-4 font-display font-medium hover:text-accent"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-4 font-medium hover:text-accent"
             >
               {c.name}
               <Icon name="external" className="size-3.5 text-muted" />
               <span className="sr-only">{ui.opensInNewTab}</span>
             </a>
           ) : (
-            <span className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 font-display font-medium">{c.name}</span>
+            <span className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 font-medium">{c.name}</span>
           )}
         </li>
       ))}

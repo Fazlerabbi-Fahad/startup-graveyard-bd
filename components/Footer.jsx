@@ -14,14 +14,14 @@ export function Footer() {
     <footer lang={lang} className="mt-24 bg-surface">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-[1fr_auto] sm:px-8">
         <div className="max-w-md">
-          <p className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
+          <p className="flex items-center gap-2.5 text-h4">
             <Mark className="size-7" />
             <span lang="en">{SITE_NAME}</span>
           </p>
-          <p className="mt-3 font-serif text-lg leading-relaxed text-muted">{ui.tagline}</p>
+          <p className="mt-3 text-body text-muted">{ui.tagline}</p>
         </div>
         <nav aria-label={ui.footer.nav}>
-          <ul className="grid gap-1 text-[0.95rem]">
+          <ul className="grid gap-1 text-small">
             <li>
               <Link href={localePath(lang, '/case-studies')} className="inline-flex min-h-11 items-center hover:text-accent">
                 {ui.footer.allCaseStudies}
@@ -59,11 +59,11 @@ export function Footer() {
         </nav>
       </div>
       <div className="mx-auto max-w-7xl space-y-2 px-5 pb-10 sm:px-8">
-        <p className="label">
+        <p className="meta">
           © {year} <span lang="en">{SITE_NAME}</span> · {ui.footer.note}
         </p>
         {/* Shown on every Bangla page until a person approves the interface translation (see lib/i18n/dictionary.js). */}
-        {lang === 'bn' && !BN_UI_REVIEWED && <p className="font-serif text-sm text-muted">{ui.uiUnreviewed}</p>}
+        {lang === 'bn' && !BN_UI_REVIEWED && <p className="text-small text-muted">{ui.uiUnreviewed}</p>}
       </div>
     </footer>
   );

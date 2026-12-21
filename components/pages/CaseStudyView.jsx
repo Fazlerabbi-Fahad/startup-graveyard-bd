@@ -194,25 +194,25 @@ export async function CaseStudyView({ lang = 'en', slug }) {
           </nav>
           <div className="flex flex-wrap items-center gap-3">
             <Logo src={cs.logoUrl} name={L.name.text} size={48} tone="bg-surface" />
-            <p className="label">{[sector, city].filter(Boolean).join(' · ') || ui.cs.caseStudy}</p>
+            <p className="meta">{[sector, city].filter(Boolean).join(' · ') || ui.cs.caseStudy}</p>
           </div>
-          <h1 className="h-display mt-8 max-w-[16ch] text-balance break-words">{L.name.text}</h1>
+          <h1 className="mt-8 text-h1 max-w-[24ch] text-balance break-words">{L.name.text}</h1>
           {L.tagline.text && (
-            <p className="h-light mt-6 max-w-[30ch] text-[clamp(1.5rem,3.2vw,2.5rem)] leading-[1.15] text-balance">
+            <p className="mt-6 max-w-[44ch] text-h3 font-normal text-balance">
               <Txt value={L.tagline} />
             </p>
           )}
           <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label={ui.cs.about}>
             {g.outcome && (
               <li>
-                <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 font-mono text-xs tracking-[0.12em] uppercase">
+                <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-tiny uppercase">
                   <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                   {label(ui, 'outcomes', g.outcome)}
                 </span>
               </li>
             )}
-            {cs.readingTimeMinutes > 0 && <li className="label">{ui.minRead(cs.readingTimeMinutes)}</li>}
-            <li className="label">
+            {cs.readingTimeMinutes > 0 && <li className="meta">{ui.minRead(cs.readingTimeMinutes)}</li>}
+            <li className="meta">
               {lastVerified ? ui.cs.lastVerified(lastVerified) : ui.cs.updated(formatDate(cs.updatedAt, ui.dateLocale))}
             </li>
           </ul>
@@ -248,7 +248,7 @@ export async function CaseStudyView({ lang = 'en', slug }) {
             <TocMobile sections={sections} />
 
             <div className="max-w-[68ch] space-y-8">
-              {answer && <p className="font-serif text-[1.25rem] leading-relaxed text-pretty">{answer}</p>}
+              {answer && <p className="text-body text-pretty">{answer}</p>}
               <AtAGlance g={g} lang={lang} />
               <ReasonTags reasons={cs.failureReasons} lang={lang} />
             </div>
@@ -300,8 +300,8 @@ export async function CaseStudyView({ lang = 'en', slug }) {
                   <dl className="space-y-6">
                     {faq.map((f) => (
                       <div key={f.q}>
-                        <dt className="font-display text-lg font-bold tracking-tight">{f.q}</dt>
-                        <dd className="mt-2 font-serif text-[1.075rem] leading-relaxed break-words">{f.a}</dd>
+                        <dt className="text-h4">{f.q}</dt>
+                        <dd className="mt-2 text-body break-words">{f.a}</dd>
                       </div>
                     ))}
                   </dl>
@@ -323,9 +323,9 @@ export async function CaseStudyView({ lang = 'en', slug }) {
             {/* End of article */}
             <div className="mt-24 max-w-[68ch] space-y-16">
               {/* The risk checker is English only for now. */}
-              <p className="rounded-3xl bg-surface p-6 font-display text-lg sm:p-8">
+              <p className="rounded-3xl bg-surface p-6 text-body sm:p-8">
                 {ui.cs.riskCta}{' '}
-                <Link href="/risk-checker" hrefLang="en" className="link font-semibold">
+                <Link href="/risk-checker" hrefLang="en" className="link font-medium">
                   {ui.cs.riskCtaLink}
                 </Link>
               </p>

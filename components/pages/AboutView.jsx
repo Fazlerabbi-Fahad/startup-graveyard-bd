@@ -12,7 +12,7 @@ export function aboutMetadata(lang) {
   };
 }
 
-const h2 = 'font-display text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight font-extrabold tracking-tight';
+const h2 = 'text-h2';
 
 export function AboutView({ lang = 'en' }) {
   const ui = getUi(lang);
@@ -21,7 +21,7 @@ export function AboutView({ lang = 'en' }) {
     <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 sm:pt-20">
       <header className="max-w-4xl">
         <p className="label">{a.eyebrow}</p>
-        <h1 className="h-display mt-6 text-balance">{a.title}</h1>
+        <h1 className="mt-6 text-h1 text-balance">{a.title}</h1>
       </header>
 
       <div className="mt-16 grid gap-16 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[15rem_minmax(0,1fr)]">
@@ -32,7 +32,7 @@ export function AboutView({ lang = 'en' }) {
               {a.whyTitle}
             </h2>
             <div className="prose mt-6">
-              <p className="prose-lead !text-[1.3rem]">{a.whyLead}</p>
+              <p className="prose-lead">{a.whyLead}</p>
               <p>{a.why2(SITE_NAME)}</p>
               <p>{a.why3}</p>
             </div>
@@ -56,10 +56,10 @@ export function AboutView({ lang = 'en' }) {
             <ol className="mt-8 space-y-6">
               {a.standards.map(([title, body], i) => (
                 <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-3" data-reveal="">
-                  <span className="font-mono text-lg font-medium text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-h4 text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   <div>
-                    <h3 className="font-display text-xl font-bold tracking-tight">{title}</h3>
-                    <p className="mt-1.5 font-serif text-[1.1rem] leading-relaxed text-muted">{body}</p>
+                    <h3 className="text-h4">{title}</h3>
+                    <p className="mt-1.5 text-body text-muted">{body}</p>
                   </div>
                 </li>
               ))}
@@ -89,7 +89,7 @@ export function AboutView({ lang = 'en' }) {
             </div>
             <Link
               href={localePath(lang, '/case-studies')}
-              className="mt-8 inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-display font-semibold text-paper transition-colors hover:bg-accent hover:text-on-accent"
+              className="mt-8 inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent"
             >
               {a.browse}
             </Link>

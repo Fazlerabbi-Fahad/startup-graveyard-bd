@@ -112,8 +112,8 @@ export function ReasonIcon({ category, className = 'size-4' }) {
 export function ReasonTag({ category, size = 'sm', lang = 'en' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full bg-paper font-mono tracking-[0.06em] text-ink ${
-        size === 'sm' ? 'px-2.5 py-1 text-[0.7rem]' : 'px-3 py-1.5 text-xs'
+      className={`inline-flex items-center gap-1.5 rounded-full bg-paper text-small text-ink ${
+        size === 'sm' ? 'px-2.5 py-1' : 'px-3 py-1.5'
       }`}
     >
       <ReasonIcon category={category} className={size === 'sm' ? 'size-3.5 text-accent' : 'size-4 text-accent'} />

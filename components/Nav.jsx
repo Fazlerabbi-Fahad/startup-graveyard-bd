@@ -34,7 +34,7 @@ export function NavLinks() {
             <Link
               href={l.href}
               aria-current={active ? 'page' : undefined}
-              className={`inline-flex h-11 items-center rounded-full px-4 text-[0.95rem] font-medium whitespace-nowrap transition-colors ${
+              className={`inline-flex h-11 items-center rounded-full px-4 text-small font-medium whitespace-nowrap transition-colors ${
                 active ? 'text-accent' : 'text-muted hover:text-ink'
               }`}
             >
@@ -91,7 +91,7 @@ export function MobileMenu() {
               <Link
                 href={l.href}
                 aria-current={isActive(pathname, l.href) ? 'page' : undefined}
-                className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium hover:bg-paper aria-[current=page]:text-accent"
+                className="flex min-h-11 items-center rounded-lg px-3 text-body font-medium hover:bg-paper aria-[current=page]:text-accent"
               >
                 {l.label}
               </Link>

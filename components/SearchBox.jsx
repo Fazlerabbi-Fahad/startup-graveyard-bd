@@ -17,11 +17,11 @@ export function SearchBox({ defaultValue = '', id = 'site-search', className = '
         defaultValue={defaultValue}
         placeholder={ui.placeholder}
         autoComplete="off"
-        className="h-14 w-full rounded-full bg-surface pr-28 pl-12 font-display text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+        className="h-14 w-full rounded-full bg-surface pr-28 pl-12 text-body text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-2 focus:outline-accent"
       />
       <button
         type="submit"
-        className="absolute top-1/2 right-2 h-11 -translate-y-1/2 rounded-full bg-ink px-5 font-display text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-on-accent"
+        className="absolute top-1/2 right-2 h-11 -translate-y-1/2 rounded-full bg-ink px-5 text-small font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent"
       >
         {ui.button}
       </button>

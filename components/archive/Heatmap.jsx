@@ -82,10 +82,10 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
     <section aria-labelledby="heatmap-title" className="mt-12">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <h2 id="heatmap-title" className="font-display text-2xl font-extrabold tracking-tight">
+          <h2 id="heatmap-title" className="text-h2">
             {t.title}
           </h2>
-          <p className="mt-1 font-serif text-lg text-muted">{t.intro}</p>
+          <p className="mt-1 text-body text-muted">{t.intro}</p>
         </div>
         <div role="group" aria-label={t.toggleLabel} className="flex flex-wrap gap-2">
           {[false, true].map((primary) => (
@@ -95,7 +95,7 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
               aria-pressed={primaryOnly === primary}
               title={primary ? undefined : t.allHint}
               onClick={() => onPrimaryOnly(primary)}
-              className={`inline-flex min-h-11 items-center rounded-full px-4 font-display text-[0.95rem] font-semibold transition-colors ${
+              className={`inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium transition-colors ${
                 primaryOnly === primary ? 'bg-ink text-paper' : 'bg-surface hover:text-accent'
               }`}
             >
@@ -106,7 +106,7 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
       </div>
 
       {rows.length === 0 ? (
-        <p className="mt-6 font-serif text-lg text-muted">{t.empty}</p>
+        <p className="mt-6 text-body text-muted">{t.empty}</p>
       ) : (
         // `relative` keeps the screen-reader-only text inside the scroller; without it, it widens the whole page.
         <div className="relative mt-6 overflow-x-auto pb-3">
@@ -116,7 +116,7 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
               <tr>
                 <td className="sticky left-0 z-20 bg-paper" />
                 {columns.map((cause) => (
-                  <th key={cause} scope="col" className="px-[3px] pb-2 align-bottom font-display text-[0.85rem] leading-tight font-medium">
+                  <th key={cause} scope="col" className="px-[3px] pb-2 align-bottom text-small leading-tight font-medium">
                     <span className="mx-auto block max-h-44 rotate-180 text-left [writing-mode:vertical-rl]">{causeName(cause)}</span>
                   </th>
                 ))}
@@ -127,7 +127,7 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
                 <tr key={sector}>
                   <th
                     scope="row"
-                    className="sticky left-0 z-20 w-28 min-w-28 bg-paper pr-3 text-left font-display text-[0.85rem] leading-tight font-medium sm:w-40 sm:min-w-40 sm:text-[0.95rem]"
+                    className="sticky left-0 z-20 w-28 min-w-28 bg-paper pr-3 text-left text-small leading-tight font-medium sm:w-40 sm:min-w-40"
                   >
                     {sectorName(sector)}
                   </th>
@@ -163,7 +163,7 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
                           onMouseEnter={show}
                           onMouseLeave={() => setTip(null)}
                           style={cellStyle(shade(n, max))}
-                          className={`relative block h-11 w-11 cursor-pointer rounded-md font-mono text-[0.95rem] font-medium tabular-nums hover:ring-2 hover:ring-muted focus-visible:z-10 ${
+                          className={`relative block h-11 w-11 cursor-pointer rounded-md text-small font-medium tabular-nums hover:ring-2 hover:ring-muted focus-visible:z-10 ${
                             on ? 'z-10 ring-3 !ring-ink' : ''
                           }`}
                         >
@@ -179,7 +179,7 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
         </div>
       )}
 
-      <p className="mt-2 max-w-[68ch] font-serif text-base text-muted">
+      <p className="mt-2 max-w-measure text-body text-muted">
         {t.note(caseCount)} {primaryOnly && caseCount < total && t.unranked(caseCount, total)}
       </p>
 
@@ -190,8 +190,8 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
           style={{ left: tip.x, top: tip.y - 10 }}
           className="pointer-events-none fixed z-50 w-max max-w-[260px] -translate-x-1/2 -translate-y-full rounded-lg bg-ink px-3 py-2 text-center text-paper"
         >
-          <p className="font-display text-sm leading-tight font-semibold">{tip.title}</p>
-          <p className="mt-0.5 font-mono text-xs">{tip.count}</p>
+          <p className="text-small leading-tight font-medium">{tip.title}</p>
+          <p className="mt-0.5 text-tiny">{tip.count}</p>
         </div>
       )}
     </section>

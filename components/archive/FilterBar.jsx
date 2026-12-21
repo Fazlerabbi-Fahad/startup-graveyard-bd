@@ -63,8 +63,8 @@ export function FilterBar({ filters, taxonomies, years, pending, onApply: apply,
             id={`${idPrefix}-${s.key}`}
             value={filters[s.key] ?? ''}
             onChange={(e) => apply({ ...filters, q: q.trim(), [s.key]: e.target.value })}
-            className={`h-12 w-full appearance-none truncate rounded-xl bg-surface pr-10 pl-4 font-display text-[0.95rem] ${
-              filters[s.key] ? 'font-semibold text-accent' : 'text-ink'
+            className={`h-12 w-full appearance-none truncate rounded-xl bg-surface pr-10 pl-4 text-body ${
+              filters[s.key] ? 'font-medium text-accent' : 'text-ink'
             }`}
           >
             <option value="">{s.all}</option>
@@ -99,7 +99,7 @@ export function FilterBar({ filters, taxonomies, years, pending, onApply: apply,
               onKeyDown={(e) => e.key === 'Enter' && apply({ ...filters, q: q.trim() })}
               placeholder={t.searchPlaceholder}
               autoComplete="off"
-              className="h-12 w-full rounded-xl bg-surface pr-4 pl-12 font-display text-base placeholder:text-muted"
+              className="h-12 w-full rounded-xl bg-surface pr-4 pl-12 text-body placeholder:text-muted"
             />
           </div>
         </div>
@@ -109,12 +109,12 @@ export function FilterBar({ filters, taxonomies, years, pending, onApply: apply,
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-surface px-4 font-display font-semibold lg:hidden"
+          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-surface px-4 font-medium lg:hidden"
           aria-haspopup="dialog"
         >
           <Icon name="filter" className="size-5" />
           {t.button}
-          {activeCount > 0 && <span className="grid size-6 place-items-center rounded-full bg-accent font-mono text-xs text-on-accent">{activeCount}</span>}
+          {activeCount > 0 && <span className="grid size-6 place-items-center rounded-full bg-accent text-tiny text-on-accent">{activeCount}</span>}
         </button>
 
         {hasAny && (
@@ -124,7 +124,7 @@ export function FilterBar({ filters, taxonomies, years, pending, onApply: apply,
               setQ('');
               apply({});
             }}
-            className="hidden h-12 shrink-0 items-center px-2 font-display font-semibold text-accent underline-offset-4 hover:underline lg:inline-flex"
+            className="hidden h-12 shrink-0 items-center px-2 font-medium text-accent underline-offset-4 hover:underline lg:inline-flex"
           >
             {t.reset}
           </button>
@@ -142,7 +142,7 @@ export function FilterBar({ filters, taxonomies, years, pending, onApply: apply,
         <div className="px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-surface" aria-hidden="true" />
           <div className="mb-5 flex items-center justify-between">
-            <h2 id="filters-title" className="font-display text-xl font-extrabold">
+            <h2 id="filters-title" className="text-h3">
               {t.button}
             </h2>
             <button type="button" onClick={() => setSheetOpen(false)} className="tap grid place-items-center rounded-full hover:bg-surface" aria-label={t.close}>
@@ -158,11 +158,11 @@ export function FilterBar({ filters, taxonomies, years, pending, onApply: apply,
                 apply({});
                 setSheetOpen(false);
               }}
-              className="h-12 rounded-full bg-surface font-display font-semibold"
+              className="h-12 rounded-full bg-surface font-medium"
             >
               {t.reset}
             </button>
-            <button type="button" onClick={() => setSheetOpen(false)} className="h-12 rounded-full bg-ink font-display font-semibold text-paper">
+            <button type="button" onClick={() => setSheetOpen(false)} className="h-12 rounded-full bg-ink font-medium text-paper">
               {t.show}
             </button>
           </div>

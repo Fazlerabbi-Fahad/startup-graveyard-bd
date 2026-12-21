@@ -40,7 +40,7 @@ export function Logo({ src, name, size = 44, className = '', tone = 'bg-paper' }
     <span
       aria-hidden="true"
       style={{ width: size, height: size }}
-      className={`grid shrink-0 place-items-center rounded-xl ${tone} font-display text-lg font-extrabold text-muted ${className}`}
+      className={`grid shrink-0 place-items-center rounded-xl ${tone} text-h4 text-muted ${className}`}
     >
       {name?.trim()?.[0]?.toUpperCase() ?? '·'}
     </span>

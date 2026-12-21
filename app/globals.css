@@ -29,9 +29,45 @@
 }
 
 @theme inline {
-  --font-display: var(--font-bricolage), var(--font-bn-sans), sans-serif;
-  --font-serif: var(--font-newsreader), var(--font-bn-serif), serif;
-  --font-mono: var(--font-jetbrains), var(--font-bn-sans), monospace;
+  /* ── Type ──
+     The whole site's type is defined here. Tailwind's own families, sizes and weights are switched off first, so a
+     class like text-lg or font-semibold does nothing: use the names below. Fluid sizes run from 360px to 1280px. */
+  --font-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+
+  /* Roboto, loaded in components/RootShell.jsx, with Noto Sans Bengali for Bangla letters. */
+  --font-sans: var(--font-sans), var(--font-bn-sans), system-ui, sans-serif;
+  --default-mono-font-family: inherit;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --text-tiny: 0.75rem; /* 12px: labels and badges */
+  --text-tiny--line-height: 1.4;
+  --text-tiny--letter-spacing: 0.04em;
+  --text-tiny--font-weight: 500;
+  --text-small: 0.875rem; /* 14px: dates, tags, captions, compact controls */
+  --text-small--line-height: 1.5;
+  --text-body: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem); /* 16 → 17px */
+  --text-body--line-height: 1.65;
+  --text-h4: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem); /* 18 → 20px */
+  --text-h4--line-height: 1.35;
+  --text-h4--font-weight: 500;
+  --text-h3: clamp(1.25rem, 1.1522rem + 0.4348vw, 1.5rem); /* 20 → 24px */
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 500;
+  --text-h2: clamp(1.625rem, 1.4783rem + 0.6522vw, 2rem); /* 26 → 32px */
+  --text-h2--line-height: 1.25;
+  --text-h2--font-weight: 700;
+  --text-h1: clamp(2rem, 1.7065rem + 1.3043vw, 2.75rem); /* 32 → 44px */
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 700;
+
+  /* About 70 characters of Roboto per line ("ch" is the width of a 0, wider than an average letter). */
+  --container-measure: 59ch;
 
   --color-paper: var(--paper);
   --color-surface: var(--surface);
@@ -46,7 +82,6 @@
   html {
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 8rem; /* anchors land below the sticky header + "On this page" bar */
@@ -57,6 +92,7 @@
     }
   }
   body {
+    @apply text-body;
     background: var(--paper);
     min-height: 100vh;
     overflow-x: clip;
@@ -84,29 +120,16 @@
 }
 
 @layer components {
-  /* Small uppercase mono label */
+  /* Tiny uppercase label: section eyebrows, field names. */
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
+    @apply text-tiny text-muted uppercase;
   }
-  .h-display {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.75rem, 7vw, 6rem);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-  }
-  .h-light {
-    font-family: var(--font-display);
-    font-weight: 200;
-    letter-spacing: -0.02em;
+  /* Dates, reading times and other captions. */
+  .meta {
+    @apply text-small text-muted;
   }
   .measure {
-    max-width: 68ch;
+    @apply max-w-measure;
   }
   .link {
     color: var(--accent);
@@ -124,28 +147,20 @@
 
 /* ── Long-form reading ─────────────────────────────────────── */
 .prose {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem; /* 19px */
-  line-height: 1.75;
-  max-width: 68ch;
-  font-optical-sizing: auto;
+  @apply max-w-measure text-body;
 }
 .prose > * + * {
   margin-top: 1.25em;
 }
 .prose h3,
 .prose h4 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
   margin-top: 2em;
 }
 .prose h3 {
-  font-size: 1.375rem;
+  @apply text-h3;
 }
 .prose h4 {
-  font-size: 1.125rem;
+  @apply text-h4;
 }
 .prose a {
   color: var(--accent);
@@ -156,7 +171,7 @@
   text-decoration-color: currentColor;
 }
 .prose strong {
-  font-weight: 650;
+  @apply font-bold;
 }
 .prose ul,
 .prose ol {
@@ -181,8 +196,7 @@
   color: var(--muted);
 }
 .prose code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
+  @apply text-small;
   background: var(--surface);
   padding: 0.1em 0.35em;
   border-radius: 4px;
@@ -192,7 +206,6 @@
   padding: 1em 1.2em;
   border-radius: 8px;
   overflow-x: auto;
-  font-size: 0.85em;
 }
 .prose pre code {
   background: none;
@@ -207,8 +220,7 @@
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
+  @apply text-small;
   display: block;
   overflow-x: auto;
 }
@@ -219,12 +231,7 @@
   border-bottom: 1px solid var(--rule);
 }
 .prose th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 500;
+  @apply text-tiny text-muted uppercase;
 }
 .prose img {
   border-radius: 8px;
@@ -233,18 +240,5 @@
 }
 /* Executive summary: a larger lead */
 .prose-lead {
-  font-size: 1.375rem;
-  line-height: 1.6;
-}
-.prose-lead > p:first-child::first-line {
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.04em;
-}
-@media (max-width: 640px) {
-  .prose {
-    font-size: 1.125rem; /* 18px minimum on phones */
-  }
-  .prose-lead {
-    font-size: 1.25rem;
-  }
+  font-size: var(--text-h4);
 }

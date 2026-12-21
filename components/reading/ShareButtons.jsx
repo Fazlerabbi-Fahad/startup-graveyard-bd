@@ -5,7 +5,7 @@ import { useUi } from '@/lib/i18n/useUi';
 import { FacebookLogo, Icon, LinkedInLogo, XLogo } from '../Icons';
 
 const btn =
-  'inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 font-display text-[0.95rem] font-medium transition-colors hover:bg-ink hover:text-paper';
+  'inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-small font-medium transition-colors hover:bg-ink hover:text-paper';
 
 export function ShareButtons({ url, title }) {
   const [copied, setCopied] = useState(false);

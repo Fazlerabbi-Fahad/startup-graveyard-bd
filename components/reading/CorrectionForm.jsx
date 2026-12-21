@@ -6,7 +6,7 @@ import { useUi } from '@/lib/i18n/useUi';
 import { Icon } from '../Icons';
 
 const inputCls =
-  'w-full rounded-xl bg-paper px-4 py-3 font-display text-base text-ink placeholder:text-muted aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-offset-0 aria-[invalid=true]:outline-[var(--ink)]';
+  'w-full rounded-xl bg-paper px-4 py-3 text-body text-ink placeholder:text-muted aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-offset-0 aria-[invalid=true]:outline-[var(--ink)]';
 
 /** "Spotted an error?" form. Posts straight to the public API (rate limited there, 3 per hour). */
 export function CorrectionForm({ apiUrl, slug, name }) {
@@ -66,10 +66,10 @@ export function CorrectionForm({ apiUrl, slug, name }) {
         <p className="flex size-11 items-center justify-center rounded-full bg-accent text-on-accent">
           <Icon name="check" className="size-5" />
         </p>
-        <h2 id={`${id}-title`} className="mt-5 font-display text-2xl font-extrabold tracking-tight">
+        <h2 id={`${id}-title`} className="mt-5 text-h3">
           {t.thanksTitle}
         </h2>
-        <p className="mt-2 font-serif text-lg text-muted">{t.thanksBody(name)}</p>
+        <p className="mt-2 text-body text-muted">{t.thanksBody(name)}</p>
       </section>
     );
   }
@@ -77,10 +77,10 @@ export function CorrectionForm({ apiUrl, slug, name }) {
   return (
     <section aria-labelledby={`${id}-title`} className="rounded-3xl bg-surface p-6 sm:p-10">
       <p className="label">{t.eyebrow}</p>
-      <h2 id={`${id}-title`} className="mt-3 font-display text-[1.75rem] leading-tight font-extrabold tracking-tight">
+      <h2 id={`${id}-title`} className="mt-3 text-h2">
         {t.title}
       </h2>
-      <p className="mt-2 font-serif text-lg leading-relaxed text-muted">{t.intro(name)}</p>
+      <p className="mt-2 text-body text-muted">{t.intro(name)}</p>
 
       <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -105,7 +105,7 @@ export function CorrectionForm({ apiUrl, slug, name }) {
               className={inputCls}
             />
             {fieldErrors.email && (
-              <p id={`${id}-email-err`} className="mt-1.5 text-sm font-semibold text-ink">
+              <p id={`${id}-email-err`} className="mt-1.5 text-small font-medium text-ink">
                 {fieldErrors.email}
               </p>
             )}
@@ -123,10 +123,10 @@ export function CorrectionForm({ apiUrl, slug, name }) {
             maxLength={5000}
             aria-invalid={fieldErrors.message ? 'true' : undefined}
             aria-describedby={fieldErrors.message ? `${id}-message-err` : undefined}
-            className={`${inputCls} resize-y leading-relaxed`}
+            className={`${inputCls} resize-y`}
           />
           {fieldErrors.message && (
-            <p id={`${id}-message-err`} className="mt-1.5 text-sm font-semibold text-ink">
+            <p id={`${id}-message-err`} className="mt-1.5 text-small font-medium text-ink">
               {fieldErrors.message}
             </p>
           )}
@@ -139,7 +139,7 @@ export function CorrectionForm({ apiUrl, slug, name }) {
         </div>
 
         {status === 'error' && (
-          <p role="alert" className="rounded-xl bg-paper px-4 py-3 font-display text-[0.95rem]">
+          <p role="alert" className="rounded-xl bg-paper px-4 py-3 text-small">
             {error}
           </p>
         )}
@@ -148,12 +148,12 @@ export function CorrectionForm({ apiUrl, slug, name }) {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-display font-semibold text-paper transition-colors hover:bg-accent hover:text-on-accent disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent disabled:cursor-wait disabled:opacity-60"
           >
             {status === 'sending' ? t.sending : t.send}
           </button>
           {/* The Privacy Policy is English only for now, so Bangla pages link to it too. */}
-          <p className="mt-3 font-serif text-[0.95rem] text-muted">
+          <p className="mt-3 text-small text-muted">
             {t.privacyA}
             <Link href="/privacy-policy" className="link">
               {t.privacyLink}

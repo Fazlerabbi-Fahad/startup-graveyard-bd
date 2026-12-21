@@ -21,16 +21,16 @@ export function CaseStudyCard({ cs, headingLevel = 'h3', reveal = true, lang = '
     >
       <div className="flex items-center gap-3">
         <Logo src={cs.logoUrl} name={text.name} size={44} />
-        {meta && <p className="label">{meta}</p>}
+        {meta && <p className="meta">{meta}</p>}
       </div>
-      <H className="mt-5 font-display text-[1.6rem] leading-tight font-extrabold tracking-tight text-balance">
+      <H className="mt-5 text-h3 text-balance">
         <Link href={localePath(lang, `/case-studies/${cs.slug}`)} className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent">
           {text.name}
         </Link>
       </H>
-      {text.tagline && <p className="mt-2 font-serif text-[1.075rem] leading-relaxed text-muted">{text.tagline}</p>}
+      {text.tagline && <p className="mt-2 text-body text-muted">{text.tagline}</p>}
       <div className="mt-auto pt-6">
-        {text.machineDraft && <p className="mb-3 font-mono text-[0.7rem] tracking-[0.04em] text-muted">{ui.card.machineDraft}</p>}
+        {text.machineDraft && <p className="mb-3 text-small text-muted">{ui.card.machineDraft}</p>}
         {reasons.length > 0 && (
           <ul className="mb-4 flex flex-wrap gap-1.5" aria-label={ui.card.mainReasons}>
             {reasons.map((r) => (
@@ -40,7 +40,7 @@ export function CaseStudyCard({ cs, headingLevel = 'h3', reveal = true, lang = '
             ))}
           </ul>
         )}
-        {cs.readingTimeMinutes > 0 && <p className="label">{ui.minRead(cs.readingTimeMinutes)}</p>}
+        {cs.readingTimeMinutes > 0 && <p className="meta">{ui.minRead(cs.readingTimeMinutes)}</p>}
       </div>
     </article>
   );

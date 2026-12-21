@@ -48,8 +48,8 @@ function TocList({ sections, active, onNavigate }) {
               href={`#${s.id}`}
               onClick={onNavigate}
               aria-current={isActive ? 'location' : undefined}
-              className={`relative flex min-h-11 items-center py-1.5 pl-4 font-display text-[0.92rem] leading-snug transition-colors lg:min-h-0 ${
-                isActive ? 'font-semibold text-accent' : 'text-muted hover:text-ink'
+              className={`relative flex min-h-11 items-center py-1.5 pl-4 text-small transition-colors lg:min-h-0 ${
+                isActive ? 'font-medium text-accent' : 'text-muted hover:text-ink'
               }`}
             >
               <span
@@ -97,7 +97,7 @@ export function TocMobile({ sections }) {
       >
         <span className="min-w-0">
           <span className="label block">{ui.cs.onThisPage}</span>
-          <span className="block truncate font-display text-[0.95rem] font-semibold">{current?.label}</span>
+          <span className="block truncate text-small font-medium">{current?.label}</span>
         </span>
         <Icon name="chevronDown" className={`size-5 shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>

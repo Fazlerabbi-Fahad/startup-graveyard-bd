@@ -16,8 +16,8 @@ export default async function ContactPage({ searchParams }) {
     <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 sm:pt-20">
       <header className="max-w-4xl">
         <p className="label">Contact</p>
-        <h1 className="h-display mt-6 text-balance">Suggest a startup, or say hello</h1>
-        <p className="mt-6 max-w-[62ch] font-serif text-xl leading-relaxed text-muted">
+        <h1 className="mt-6 text-h1 text-balance">Suggest a startup, or say hello</h1>
+        <p className="mt-6 max-w-measure text-body text-muted">
           Know a Bangladeshi startup that shut down and should be documented? Tell us about it. For corrections to a case study, use the “Spotted an error?” form at the end of that case study.
         </p>
       </header>

@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { EXAMPLES, hasAnswers, keepKnownAnswers, matchCases, parseAnswers, serializeAnswers } from '@/lib/riskChecker/match.mjs';
 import { Icon } from '@/components/Icons';
 
-const h2 = 'font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-extrabold tracking-tight';
+const h2 = 'text-h2';
 const pillBtn =
-  'inline-flex min-h-11 items-center rounded-full px-4 font-display text-[0.95rem] font-semibold transition-colors disabled:cursor-default disabled:opacity-50';
+  'inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium transition-colors disabled:cursor-default disabled:opacity-50';
 
 const LABEL_TEXT = { strong: 'Strong match', partial: 'Partial match', weak: 'Weak match' };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -87,7 +87,7 @@ export function RiskChecker({ data }) {
   // Only when the API couldn't be reached during the build; the next refresh fills the page in.
   if (!data.cases.length) {
     return (
-      <p role="status" className="mt-12 max-w-[62ch] rounded-3xl bg-surface p-6 font-serif text-lg leading-relaxed sm:p-10">
+      <p role="status" className="mt-12 max-w-measure rounded-3xl bg-surface p-6 text-body sm:p-10">
         The risk checker is being updated. Please try again in a little while.
       </p>
     );
@@ -131,7 +131,7 @@ export function RiskChecker({ data }) {
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggle(input, key)}
-                        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-left font-display text-[0.95rem] transition-colors ${
+                        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-left text-small transition-colors ${
                           on ? 'bg-ink text-paper' : 'bg-surface hover:text-accent'
                         }`}
                       >
@@ -173,8 +173,8 @@ export function RiskChecker({ data }) {
 function EmptyState({ examples, onPick }) {
   return (
     <div className="mt-6 rounded-3xl bg-surface p-6 sm:p-10">
-      <p className="font-display text-2xl font-extrabold tracking-tight">Nothing chosen yet</p>
-      <p className="mt-3 font-serif text-lg leading-relaxed text-muted">
+      <p className="text-h3">Nothing chosen yet</p>
+      <p className="mt-3 text-body text-muted">
         Pick an example to see how it works, or choose the answers that describe your idea. Results appear here as you go.
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
@@ -193,7 +193,7 @@ function Results({ result, data }) {
   return (
     <div className="mt-6 space-y-16">
       {/* 1. Summary */}
-      <p className="font-display text-[clamp(1.35rem,2.4vw,1.75rem)] leading-snug font-bold tracking-tight text-balance">
+      <p className="text-h3 text-balance">
         {plural(strong, 'strong match', 'strong matches')} and {plural(partial, 'partial match', 'partial matches')}{' '}
         <span className="text-muted">out of {plural(total, 'case study', 'case studies')}.</span>
       </p>
@@ -201,12 +201,12 @@ function Results({ result, data }) {
       {/* 2. Thin-match notice */}
       {thin && (
         <div className="rounded-3xl bg-surface p-6 sm:p-8">
-          <p className="font-serif text-lg leading-relaxed">
+          <p className="text-body">
             Few cases look like this idea. That is not a signal that your idea is safe. It means the archive has not covered startups like
             yours yet.
           </p>
           <p className="mt-4">
-            <Link href="/contact?topic=suggestion" className="link font-display font-semibold">
+            <Link href="/contact?topic=suggestion" className="link font-medium">
               Know a failed startup like this? Suggest it.
             </Link>
           </p>
@@ -237,8 +237,8 @@ function Results({ result, data }) {
             {themeGroups.map((g) => (
               <li key={g.theme}>
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-display text-xl font-bold tracking-tight">{g.label}</span>
-                  <span className="label">
+                  <span className="text-h4">{g.label}</span>
+                  <span className="meta">
                     {g.kind === 'matched'
                       ? `${g.count} of ${plural(g.of, 'case', 'cases')}`
                       : g.kind === 'dependency'
@@ -247,7 +247,7 @@ function Results({ result, data }) {
                   </span>
                 </p>
                 {g.risks.length > 0 && (
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 font-serif text-[1.075rem] leading-relaxed marker:text-muted">
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-body marker:text-muted">
                     {g.risks.map((r) => (
                       <li key={`${r.slug}-${r.text}`}>
                         {r.text} <span className="text-muted">({r.caseName})</span>
@@ -270,10 +270,10 @@ function Results({ result, data }) {
           <ol className="mt-6 space-y-5">
             {questions.map((q, i) => (
               <li key={q.theme} className="grid grid-cols-[2.5rem_1fr] gap-3">
-                <span className="font-mono text-lg font-medium text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-body font-medium text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <p className="font-serif text-[1.15rem] leading-relaxed">{q.question}</p>
-                  <p className="label mt-1.5">{q.label}</p>
+                  <p className="text-body">{q.question}</p>
+                  <p className="meta mt-1.5">{q.label}</p>
                 </div>
               </li>
             ))}
@@ -289,14 +289,14 @@ function Results({ result, data }) {
           </h3>
           <ul className="mt-6 space-y-4">
             {shown.map(({ case: c }) => (
-              <li key={c.slug} className="font-serif text-[1.075rem] leading-relaxed">
+              <li key={c.slug} className="text-body">
                 <a href={c.mainSource.url} target="_blank" rel="noopener noreferrer" className="link break-words">
                   {c.mainSource.title}
                   <Icon name="external" className="ml-1 inline size-3.5 align-baseline" />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <br />
-                <Link href={`/case-studies/${c.slug}#sources`} className="font-display text-[0.95rem] text-muted hover:text-accent">
+                <Link href={`/case-studies/${c.slug}#sources`} className="text-small text-muted hover:text-accent">
                   All sources for {c.name}
                 </Link>
               </li>
@@ -306,7 +306,7 @@ function Results({ result, data }) {
       )}
 
       {/* 7. Disclaimer */}
-      <p className="border-t border-rule pt-6 font-serif text-base text-muted">
+      <p className="border-t border-rule pt-6 text-body text-muted">
         Learning tool based on the case studies in this archive. It does not predict success or failure and is not investment advice.
       </p>
     </div>
@@ -318,30 +318,30 @@ function CaseCard({ m }) {
   return (
     <li className="rounded-3xl bg-surface p-6 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <h4 className="min-w-0 font-display text-2xl leading-tight font-extrabold tracking-tight">
+        <h4 className="min-w-0 text-h4">
           <Link href={`/case-studies/${c.slug}`} onClick={() => track('risk_check_case_click', { slug: c.slug })} className="hover:text-accent">
             {c.name}
           </Link>
         </h4>
         <p className="shrink-0 text-right">
-          <span className="font-mono text-xl font-medium tabular-nums">{m.percent}%</span>
+          <span className="text-h4 tabular-nums">{m.percent}%</span>
           <span className={`label ml-2 ${m.label === 'strong' ? '!text-accent' : ''}`}>{LABEL_TEXT[m.label]}</span>
         </p>
       </div>
-      <p className="label mt-2">{[c.sector, c.years, c.outcome].filter(Boolean).join(' · ')}</p>
+      <p className="meta mt-2">{[c.sector, c.years, c.outcome].filter(Boolean).join(' · ')}</p>
       {m.shared.length > 0 && (
         <div className="mt-4">
           <p className="sr-only">Answers in common:</p>
           <ul className="flex flex-wrap gap-1.5">
             {m.shared.map((s) => (
-              <li key={`${s.input}-${s.key}`} className="rounded-full bg-paper px-3 py-1 font-display text-sm">
+              <li key={`${s.input}-${s.key}`} className="rounded-full bg-paper px-3 py-1 text-small">
                 {s.label}
               </li>
             ))}
           </ul>
         </div>
       )}
-      {c.causesInferred && <p className="mt-4 font-serif text-[0.95rem] text-muted italic">Causes in this case are inferred, not reported</p>}
+      {c.causesInferred && <p className="mt-4 text-small text-muted italic">Causes in this case are inferred, not reported</p>}
     </li>
   );
 }

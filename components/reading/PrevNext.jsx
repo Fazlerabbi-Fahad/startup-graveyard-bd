@@ -20,9 +20,9 @@ function Card({ cs, direction, lang }) {
         {isPrev ? ui.cs.prev : ui.cs.next}
         {!isPrev && <Icon name="arrowRight" className="size-4" />}
       </span>
-      <span className="mt-4 font-display text-2xl leading-tight font-extrabold tracking-tight group-hover:text-accent">{text.name}</span>
-      {text.tagline && <span className="mt-2 font-serif text-[1.05rem] leading-relaxed text-muted">{text.tagline}</span>}
-      {span && <span className="label mt-4">{span}</span>}
+      <span className="mt-4 text-h3 group-hover:text-accent">{text.name}</span>
+      {text.tagline && <span className="mt-2 text-body text-muted">{text.tagline}</span>}
+      {span && <span className="meta mt-4">{span}</span>}
     </Link>
   );
 }

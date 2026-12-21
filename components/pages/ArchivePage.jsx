@@ -32,8 +32,8 @@ export async function ArchivePage({ lang = 'en', searchParams }) {
     <div className="mx-auto max-w-7xl px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
       <header className="max-w-3xl">
         <p className="label">{a.eyebrow}</p>
-        <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.98] font-extrabold tracking-tight">{a.title}</h1>
-        <p className="mt-4 font-serif text-xl leading-relaxed text-muted">{a.intro}</p>
+        <h1 className="mt-4 text-h1">{a.title}</h1>
+        <p className="mt-4 text-body text-muted">{a.intro}</p>
       </header>
 
       {cases ? (
@@ -47,8 +47,8 @@ export async function ArchivePage({ lang = 'en', searchParams }) {
         />
       ) : (
         <div className="mt-12 rounded-3xl bg-surface px-6 py-16 text-center sm:px-12">
-          <p className="font-display text-2xl font-extrabold tracking-tight">{a.emptyUnavailable}</p>
-          <p className="mx-auto mt-3 max-w-md font-serif text-lg text-muted">{a.emptyUnavailableBody}</p>
+          <p className="text-h3">{a.emptyUnavailable}</p>
+          <p className="mx-auto mt-3 max-w-md text-body text-muted">{a.emptyUnavailableBody}</p>
         </div>
       )}
     </div>

@@ -96,7 +96,7 @@ lib/
 
 ### Design and accessibility notes
 
-- **Type:** Bricolage Grotesque (800 headings, 200 display lines), Newsreader for reading (1.1875rem / 1.75, 68ch measure; 18px on phones), JetBrains Mono for labels and numbers. Bangla text falls back to Noto Serif/Sans Bengali, which are downloaded only when Bangla characters appear.
+- **Type:** Roboto everywhere, in 400, 500 and 700 only. The scale lives in `@theme` in `app/globals.css` (`text-tiny`, `text-small`, `text-body`, `text-h4` to `text-h1`), and Tailwind's own sizes and weights are switched off, so nothing else works. Reading text is about 70 characters wide (`max-w-measure`). Bangla text falls back to Noto Sans Bengali, which is downloaded only when Bangla characters appear.
 - **Colors:** CSS variables in `app/globals.css` with a `[data-theme='dark']` variant. Every text/background pair passes WCAG AA (lowest is muted on surface: 4.63:1). Dark mode uses #E9E5DD on #121311, not pure white on black. The accent is reserved for links, active states and key numbers.
 - **Motion:** content is never hidden by CSS. Reveals are applied by JavaScript only to elements below the fold, using opacity (so find-in-page still works). Elements skipped by a jump appear instantly. With `prefers-reduced-motion` the fade stays but nothing moves, count-ups are skipped and card hover lifts are disabled. There's no global rule that zeroes animations.
 - **Markdown:** raw HTML in case study sections is dropped (`skipHtml`), and unsafe link schemes are blocked.

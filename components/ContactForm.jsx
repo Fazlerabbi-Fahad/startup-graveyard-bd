@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Icon } from './Icons';
 
 const inputCls =
-  'w-full rounded-xl bg-paper px-4 py-3 font-display text-base text-ink placeholder:text-muted aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-offset-0 aria-[invalid=true]:outline-[var(--ink)]';
+  'w-full rounded-xl bg-paper px-4 py-3 text-body text-ink placeholder:text-muted aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-offset-0 aria-[invalid=true]:outline-[var(--ink)]';
 
 const TOPICS = [
   { value: 'suggestion', label: 'Suggest a startup' },
@@ -73,10 +73,10 @@ export function ContactForm({ apiUrl, initialTopic = 'contact' }) {
         <p className="flex size-11 items-center justify-center rounded-full bg-accent text-on-accent">
           <Icon name="check" className="size-5" />
         </p>
-        <h2 id={`${id}-title`} className="mt-5 font-display text-2xl font-extrabold tracking-tight">
+        <h2 id={`${id}-title`} className="mt-5 text-h3">
           Thank you. Your message is in.
         </h2>
-        <p className="mt-2 font-serif text-lg text-muted">We read every message and will reply to the email you left if we need more detail.</p>
+        <p className="mt-2 text-body text-muted">We read every message and will reply to the email you left if we need more detail.</p>
       </section>
     );
   }
@@ -93,7 +93,7 @@ export function ContactForm({ apiUrl, initialTopic = 'contact' }) {
             {TOPICS.map((t) => (
               <label
                 key={t.value}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-paper px-4 font-display text-[0.95rem] has-[:checked]:bg-ink has-[:checked]:text-paper"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-paper px-4 text-small has-[:checked]:bg-ink has-[:checked]:text-paper"
               >
                 <input
                   type="radio"
@@ -131,7 +131,7 @@ export function ContactForm({ apiUrl, initialTopic = 'contact' }) {
               className={inputCls}
             />
             {fieldErrors.email && (
-              <p id={`${id}-email-err`} className="mt-1.5 text-sm font-semibold text-ink">
+              <p id={`${id}-email-err`} className="mt-1.5 text-small font-medium text-ink">
                 {fieldErrors.email}
               </p>
             )}
@@ -150,10 +150,10 @@ export function ContactForm({ apiUrl, initialTopic = 'contact' }) {
             maxLength={5000}
             aria-invalid={fieldErrors.message ? 'true' : undefined}
             aria-describedby={fieldErrors.message ? `${id}-message-err` : undefined}
-            className={`${inputCls} resize-y leading-relaxed`}
+            className={`${inputCls} resize-y`}
           />
           {fieldErrors.message && (
-            <p id={`${id}-message-err`} className="mt-1.5 text-sm font-semibold text-ink">
+            <p id={`${id}-message-err`} className="mt-1.5 text-small font-medium text-ink">
               {fieldErrors.message}
             </p>
           )}
@@ -166,7 +166,7 @@ export function ContactForm({ apiUrl, initialTopic = 'contact' }) {
         </div>
 
         {status === 'error' && (
-          <p role="alert" className="rounded-xl bg-paper px-4 py-3 font-display text-[0.95rem]">
+          <p role="alert" className="rounded-xl bg-paper px-4 py-3 text-small">
             {error}
           </p>
         )}
@@ -175,11 +175,11 @@ export function ContactForm({ apiUrl, initialTopic = 'contact' }) {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-display font-semibold text-paper transition-colors hover:bg-accent hover:text-on-accent disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 font-medium text-paper transition-colors hover:bg-accent hover:text-on-accent disabled:cursor-wait disabled:opacity-60"
           >
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
-          <p className="mt-3 font-serif text-[0.95rem] text-muted">
+          <p className="mt-3 text-small text-muted">
             By submitting, you agree to our{' '}
             <Link href="/privacy-policy" className="link">
               Privacy Policy

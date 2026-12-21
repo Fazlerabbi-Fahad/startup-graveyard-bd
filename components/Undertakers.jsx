@@ -9,7 +9,7 @@ export function Undertakers({ compact = false, lang = 'en' }) {
       <p id="undertakers-title" className="label">
         {ui.eyebrow}
       </p>
-      <div className={`mt-4 max-w-[62ch] font-serif leading-relaxed ${compact ? 'text-lg' : 'text-xl'}`}>
+      <div className="mt-4 max-w-measure">
         <p>{ui.p1}</p>
         <p className="mt-4 text-muted">
           {ui.p2a}

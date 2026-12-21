@@ -27,7 +27,7 @@ export function ArchiveResults({ items }) {
             type="button"
             onClick={() => setLimit(limit + PAGE)}
             aria-describedby="results-count"
-            className="inline-flex min-h-12 items-center rounded-full bg-surface px-8 font-display font-semibold transition-colors hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-12 items-center rounded-full bg-surface px-8 font-medium transition-colors hover:bg-ink hover:text-paper"
           >
             {ui.results.loadMore}
           </button>
