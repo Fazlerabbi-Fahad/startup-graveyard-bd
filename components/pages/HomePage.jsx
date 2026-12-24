@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getStats, getTaxonomies, listCaseStudies } from '@/lib/api';
 import { reasonHref, sectorHref } from '@/lib/format';
 import { getUi, label, localePath } from '@/lib/i18n';
-import { SITE_NAME, SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { CountUp } from '@/components/CountUp';
 import { SearchBox } from '@/components/SearchBox';
@@ -19,8 +19,8 @@ export function homeMetadata(lang) {
     title: { absolute: title },
     description: ui.description,
     alternates: { canonical: path, languages: { en: '/', bn: localePath('bn', '/'), 'x-default': '/' } },
-    openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: SITE_NAME_FULL, description: ui.description, url: path, locale: lang === 'bn' ? 'bn_BD' : 'en_US' },
-    twitter: { title: SITE_NAME_FULL, description: ui.description },
+    openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: SITE_NAME_FULL, description: ui.description, url: path, locale: lang === 'bn' ? 'bn_BD' : 'en_US', images: [DEFAULT_OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: SITE_NAME_FULL, description: ui.description },
   };
 }
 

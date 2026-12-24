@@ -4,6 +4,8 @@ const nextConfig = {
   // Lets app/global-not-found.js render the 404 for URLs that match no page (there is no single root layout any more,
   // because English and Bangla each have their own <html lang>).
   experimental: { globalNotFound: true },
+  // The case study share images read these at request time, so the server bundle must contain them.
+  outputFileTracingIncludes: { '/case-studies/*/opengraph-image': ['./assets/fonts/*.woff'] },
   images: {
     // Admin uploads go to Cloudinary, so only that host goes through the optimizer.
     // Pasted URLs on other hosts render as plain <img> (see components/RemoteImage.jsx).

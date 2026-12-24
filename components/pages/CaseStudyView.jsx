@@ -4,6 +4,7 @@ import { getCaseStudy, listCaseStudies, publicApiUrl } from '@/lib/api';
 import { excerpt, formatDate, isoDate } from '@/lib/format';
 import { getUi, hasBangla, label, localePath, localizeCaseStudy } from '@/lib/i18n';
 import { SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
+import { publicNotes } from '@/lib/publicNotes.mjs';
 import { buildFaq, caseStudyTitle, pickRelated, quickAnswer, shortName } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { RemoteImage, Logo } from '@/components/RemoteImage';
@@ -79,7 +80,7 @@ function buildSections(cs, ui, hasFaq) {
     cs.lessons?.length && { id: 'lessons', label: t.lessons },
     has(s.conclusion) && { id: 'conclusion', label: t.conclusion },
     hasFaq && { id: 'faq', label: t.faq },
-    (has(s.researchNotes) || cs.sources?.length) && { id: 'sources', label: t.sources },
+    (publicNotes(s.researchNotes ?? '') || cs.sources?.length) && { id: 'sources', label: t.sources },
     cs.competitors?.length && { id: 'competitors', label: t.competitors },
   ];
   return list.filter(Boolean);
@@ -133,6 +134,8 @@ export async function CaseStudyView({ lang = 'en', slug }) {
   const sector = g.sector ? label(ui, 'sectors', g.sector) : null;
   const city = g.city ? label(ui, 'cities', g.city) : null;
   const lessons = L.lessons.filter((l) => l.text);
+  const rawNotes = L.section('researchNotes');
+  const notes = { ...rawNotes, text: publicNotes(rawNotes.text) };
 
   return (
     <>
@@ -309,7 +312,7 @@ export async function CaseStudyView({ lang = 'en', slug }) {
               )}
               {n('sources') > 0 && (
                 <Section id="sources" index={n('sources')} title={ui.cs.sections.sources} lang={lang}>
-                  <MarkdownBlock value={L.section('researchNotes')} />
+                  <MarkdownBlock value={notes} />
                   {cs.sources?.length > 0 && <Sources sources={cs.sources} lastVerifiedAt={lastVerified} lang={lang} />}
                 </Section>
               )}

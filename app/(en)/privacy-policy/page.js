@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CONTACT_EMAIL, SITE_NAME, SITE_NAME_FULL } from '@/lib/site';
+import { CONTACT_EMAIL, DEFAULT_OG_IMAGE, SITE_NAME, SITE_NAME_FULL } from '@/lib/site';
 
 // English only for now, like /contact (it is not in isMirrored, so the header shows no language toggle).
 
@@ -16,7 +16,7 @@ export const metadata = {
   title: { absolute: `Privacy Policy | ${SITE_NAME_FULL}` },
   description: DESCRIPTION,
   alternates: { canonical: '/privacy-policy' },
-  openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: `Privacy Policy | ${SITE_NAME_FULL}`, description: DESCRIPTION, url: '/privacy-policy' },
+  openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: `Privacy Policy | ${SITE_NAME_FULL}`, description: DESCRIPTION, url: '/privacy-policy', images: [DEFAULT_OG_IMAGE] },
   robots: { index: true, follow: true },
 };
 

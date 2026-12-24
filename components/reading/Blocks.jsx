@@ -3,7 +3,8 @@ import { formatLooseDate, formatNumber, formatUsd, reasonHref } from '@/lib/form
 import { getUi, label } from '@/lib/i18n';
 import { ReasonIcon } from '../ReasonIcon';
 import { Icon } from '../Icons';
-import { Txt } from '../Notices';
+import { EnglishOnly, Txt } from '../Notices';
+import { InlineMarkdown } from './Markdown';
 
 /** Section wrapper: H2 with a hover/focus-visible anchor link. Only the heading reveals; text never waits. */
 export function Section({ id, index, title, children, className = '', lang = 'en' }) {
@@ -141,8 +142,12 @@ export function ReasonCards({ reasons = [], lang = 'en' }) {
             {label(ui, 'categories', r.category)}
           </p>
           {r.summary?.text && (
-            <p className="mt-3 text-body break-words">
-              <Txt value={r.summary} />
+            <p className="mt-3 text-body break-words [&_a]:text-accent [&_a]:underline">
+              {/* Summaries cite their sources as Markdown links. */}
+              <span lang={r.summary.englishOnly ? 'en' : undefined}>
+                <InlineMarkdown>{r.summary.text}</InlineMarkdown>
+              </span>
+              {r.summary.englishOnly && <EnglishOnly />}
             </p>
           )}
         </li>

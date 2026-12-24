@@ -36,8 +36,9 @@
   --text-*: initial;
   --font-weight-*: initial;
 
-  /* Roboto, loaded in components/RootShell.jsx, with Noto Sans Bengali for Bangla letters. */
-  --font-sans: var(--font-sans), var(--font-bn-sans), system-ui, sans-serif;
+  /* Roboto, loaded in components/RootShell.jsx, with Noto Sans Bengali for Bangla letters on
+     Bangla pages only (the variable is not set on English ones). */
+  --font-sans: var(--font-sans), var(--font-bn-sans, system-ui), system-ui, sans-serif;
   --default-mono-font-family: inherit;
 
   --font-weight-normal: 400;

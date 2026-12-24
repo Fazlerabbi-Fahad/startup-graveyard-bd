@@ -1,5 +1,5 @@
 import { getRiskCheckerData } from '@/lib/api';
-import { SITE_NAME, SITE_NAME_FULL } from '@/lib/site';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_NAME_FULL } from '@/lib/site';
 import { RiskChecker } from '@/components/riskChecker/RiskChecker';
 
 // English only for now, like /contact (not in isMirrored, so no language toggle).
@@ -11,7 +11,7 @@ export const metadata = {
   title: 'Startup Idea Risk Checker',
   description: `Describe your startup idea in six questions and see which failed Bangladeshi startups in ${SITE_NAME} looked most like it, the risks they ran into, and what to ask yourself before launch.`,
   alternates: { canonical: '/risk-checker' },
-  openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: `Startup Idea Risk Checker · ${SITE_NAME_FULL}`, url: '/risk-checker' },
+  openGraph: { type: 'website', siteName: SITE_NAME_FULL, title: `Startup Idea Risk Checker · ${SITE_NAME_FULL}`, url: '/risk-checker', images: [DEFAULT_OG_IMAGE] },
 };
 
 export default async function RiskCheckerPage() {

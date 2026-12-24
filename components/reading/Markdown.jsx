@@ -27,6 +27,19 @@ const components = {
   table: ({ node, ...p }) => <table {...p} />,
 };
 
+// Unwraps the paragraph, for text that already sits inside a <p>.
+const inlineComponents = { a: components.a, p: ({ children }) => <>{children}</> };
+
+/** One line of Markdown (links, bold, italics) inside an existing element. Block syntax is reduced to its text. */
+export function InlineMarkdown({ children }) {
+  if (!children?.trim()) return null;
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={inlineComponents} allowedElements={['p', 'a', 'strong', 'em', 'del', 'code']} unwrapDisallowed skipHtml>
+      {children}
+    </ReactMarkdown>
+  );
+}
+
 /** Markdown → React. Raw HTML is dropped (skipHtml); react-markdown also blocks unsafe URL schemes. */
 export function Markdown({ children, className = 'prose' }) {
   if (!children?.trim()) return null;
