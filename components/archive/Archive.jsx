@@ -12,7 +12,7 @@ import { Heatmap } from './Heatmap';
 
 /**
  * The heatmap, the filters and the list. The URL is the only state, and filtering happens here in the browser;
- * only text search goes back to the server, which returns the slugs that match (`search`).
+ * only text search goes back to the server, which returns the slugs that match (`search`), or close ones if none do.
  */
 export function Archive({ cases, grids, search, taxonomies, years, autoFocusSearch }) {
   const router = useRouter();
@@ -31,7 +31,9 @@ export function Archive({ cases, grids, search, taxonomies, years, autoFocusSear
     if (searchIsStale) startTransition(() => router.refresh());
   }, [searchIsStale, router]);
 
-  const items = useMemo(() => filterCases(cases, filters, filters.q && !searchIsStale ? search.slugs : null), [cases, filters, search, searchIsStale]);
+  const found = filters.q && !searchIsStale ? search : null;
+  const items = useMemo(() => filterCases(cases, filters, found?.slugs, { ranked: found?.close }), [cases, filters, found]);
+  const closeOnly = Boolean(found?.close) && items.length > 0;
 
   function go(next, { push = false } = {}) {
     const url = `${pathname}${toQueryString(next)}`;
@@ -77,6 +79,11 @@ export function Archive({ cases, grids, search, taxonomies, years, autoFocusSear
           </button>
         )}
       </div>
+
+      {/* Always in the page, so screen readers notice when the text appears. */}
+      <p role="status" className={closeOnly ? 'mb-6 text-body wrap-anywhere' : undefined}>
+        {closeOnly && a.closeMatches(found.q)}
+      </p>
 
       {items.length === 0 ? (
         <div className="rounded-3xl bg-surface px-6 py-16 text-center sm:px-12">

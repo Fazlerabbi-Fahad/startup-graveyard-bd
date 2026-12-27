@@ -91,6 +91,7 @@ components/
   ReasonIcon.jsx             one line icon per failure category
 lib/
   api.js                     server-side API client (cached, tagged, resilient at build time)
+  search.mjs                 archive search: the API's results, or close matches (typos) when it finds none
   site.js, format.js, filters.js, heatmap.mjs, og.js
 ```
 

@@ -1,7 +1,8 @@
 import { getArchiveCases, getTaxonomies, searchSlugs } from '@/lib/api';
 import { describeFilters, parseFilters, yearOptions } from '@/lib/filters';
 import { buildGrid } from '@/lib/heatmap.mjs';
-import { getUi, localePath } from '@/lib/i18n';
+import { getUi, label, localePath } from '@/lib/i18n';
+import { matchCases } from '@/lib/search.mjs';
 import { Archive } from '@/components/archive/Archive';
 
 export async function archiveMetadata(lang, searchParams) {
@@ -26,7 +27,7 @@ export async function ArchivePage({ lang = 'en', searchParams }) {
   const tax = await getTaxonomies();
   const { q } = parseFilters(raw, tax);
   // The API returns published case studies only, whichever language is asked for. Cached like every other API call.
-  const [cases, slugs] = await Promise.all([getArchiveCases(lang), q ? searchSlugs(q, lang) : null]);
+  const [cases, exact] = await Promise.all([getArchiveCases(lang), q ? searchSlugs(q, lang) : null]);
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
@@ -40,7 +41,7 @@ export async function ArchivePage({ lang = 'en', searchParams }) {
         <Archive
           cases={cases}
           grids={{ all: buildGrid(cases), primary: buildGrid(cases, { primaryOnly: true }) }}
-          search={q ? { q, slugs } : null}
+          search={q ? { q, ...matchCases(cases, q, exact, (group, value) => label(ui, group, value)) } : null}
           taxonomies={tax}
           years={yearOptions()}
           autoFocusSearch={raw?.focus === 'search'}
