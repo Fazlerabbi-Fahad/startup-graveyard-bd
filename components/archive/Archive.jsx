@@ -14,7 +14,7 @@ import { Heatmap } from './Heatmap';
  * The heatmap, the filters and the list. The URL is the only state, and filtering happens here in the browser;
  * only text search goes back to the server, which returns the slugs that match (`search`), or close ones if none do.
  */
-export function Archive({ cases, grids, search, taxonomies, years, autoFocusSearch }) {
+export function Archive({ cases, grids, hubPaths, search, taxonomies, years, autoFocusSearch }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -57,6 +57,7 @@ export function Archive({ cases, grids, search, taxonomies, years, autoFocusSear
     <>
       <Heatmap
         grids={grids}
+        hubPaths={hubPaths}
         total={cases.length}
         filters={filters}
         onPick={pickCell}

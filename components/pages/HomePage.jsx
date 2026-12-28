@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { getStats, getTaxonomies, listCaseStudies } from '@/lib/api';
+import { getSectorHubs, getStats, getTaxonomies, listCaseStudies } from '@/lib/api';
 import { reasonHref, sectorHref } from '@/lib/format';
 import { getUi, label, localePath } from '@/lib/i18n';
+import { hubHeading } from '@/lib/sectorHubs.mjs';
 import { SITE_NAME, SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { CountUp } from '@/components/CountUp';
@@ -28,7 +29,12 @@ export async function HomePage({ lang = 'en' }) {
   const ui = getUi(lang);
   const h = ui.home;
   const langParam = lang === 'bn' ? { lang: 'bn' } : {};
-  const [stats, latest, tax] = await Promise.all([getStats(), listCaseStudies({ limit: 6, ...langParam }), getTaxonomies()]);
+  const [stats, latest, tax, hubs] = await Promise.all([
+    getStats(),
+    listCaseStudies({ limit: 6, ...langParam }),
+    getTaxonomies(),
+    lang === 'en' ? getSectorHubs().catch(() => []) : [], // sector pages are English only for now
+  ]);
   const reasons = (stats?.byFailureCategory ?? []).filter((r) => r.count > 0).sort((a, b) => b.count - a.count);
   const maxReason = Math.max(1, ...reasons.map((r) => r.count));
   const sectorCounts = new Map((stats?.bySector ?? []).map((s) => [s.sector, s.count]));
@@ -183,6 +189,18 @@ export async function HomePage({ lang = 'en' }) {
         <h2 id="sectors-title" className="label" data-reveal="">
           {h.bySector}
         </h2>
+        {hubs.length > 0 && (
+          <ul className="mt-4" data-reveal="">
+            {hubs.map((hub) => (
+              <li key={hub.slug}>
+                <Link href={hub.path} className="link inline-flex min-h-11 items-center gap-2 font-medium">
+                  {hubHeading(hub)}
+                  <Icon name="arrowRight" className="size-4 shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
         <ul className="mt-6 flex flex-wrap gap-2.5" data-reveal="">
           {tax.sectors.map((s) => {
             const n = sectorCounts.get(s) ?? 0;

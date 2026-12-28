@@ -35,7 +35,7 @@ The API only returns **published** case studies. To get something to read, run `
 ### Freshness (ISR)
 
 - Pages, the sitemap and every API fetch revalidate **every hour**.
-- **On-demand:** after publish, unpublish, an edit to a published case study, or a delete, bdgy-api calls `POST /api/revalidate` with `{ "secret", "slug" }`. The route checks the secret (constant-time comparison) and refreshes `/`, `/case-studies`, `/case-studies/<slug>` and the sitemap, plus every cached API response (tag `case-studies`).
+- **On-demand:** after publish, unpublish, an edit to a published case study, or a delete, bdgy-api calls `POST /api/revalidate` with `{ "secret", "slug" }`. The route checks the secret (constant-time comparison) and refreshes `/`, `/case-studies`, `/case-studies/<slug>`, the sector pages and the sitemap, plus every cached API response (tag `case-studies`).
 - In bdgy-api, set `NEXT_REVALIDATE_URL=https://<your-site>/api/revalidate` and the same `REVALIDATE_SECRET`.
 - If the API is unreachable during `next build`, the build still succeeds with empty pages, which ISR fills in later. At runtime an API outage keeps serving the last good pages.
 
@@ -80,6 +80,7 @@ app/
   page.js                    home: hero + search, the numbers, why they died, latest, sectors, disclaimer
   case-studies/page.js       archive: sector × cause heatmap, URL-driven filters, grid, "Load more" (all filtered in the browser)
   case-studies/[slug]/       reading page, per-article OG image
+  sectors/[slug]/page.js     "Why … startups die in Bangladesh": one page per sector with 3+ published cases (English only)
   about/page.js, not-found.js, error.js
   api/revalidate/route.js    on-demand ISR endpoint for bdgy-api
   sitemap.js, robots.js, opengraph-image.js, icon.svg
@@ -92,6 +93,7 @@ components/
 lib/
   api.js                     server-side API client (cached, tagged, resilient at build time)
   search.mjs                 archive search: the API's results, or close matches (typos) when it finds none
+  sectorHubs.mjs             which sectors get a page (MIN_HUB_CASES), their counts and their template sentences
   site.js, format.js, filters.js, heatmap.mjs, og.js
 ```
 
