@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * On-demand ISR, called by bdgy-api after publish / unpublish / edit / delete.
- * Body: { secret, slug }. Refreshes the home page, the archive, the case study page and the sitemap.
+ * Body: { secret, slug }. Refreshes the home page, the archive, the case study page, the sector pages and the sitemap.
  */
 export async function POST(request) {
   let body;
@@ -28,6 +28,8 @@ export async function POST(request) {
   // Both languages: an unpublished case study must disappear from the Bangla pages too.
   const paths = ['/', '/case-studies', '/risk-checker', '/bn', '/bn/case-studies', slug && `/case-studies/${slug}`, slug && `/bn/case-studies/${slug}`].filter(Boolean);
   for (const p of paths) revalidatePath(p);
+  // Any sector page: a case can gain or lose a sector, or take one over (or under) the page threshold.
+  revalidatePath('/(en)/sectors/[slug]', 'page');
   revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ ok: true, revalidated: paths, now: Date.now() });

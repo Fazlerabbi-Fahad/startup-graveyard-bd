@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCaseStudy, listCaseStudies, publicApiUrl } from '@/lib/api';
+import { getCaseStudy, getHubPaths, listCaseStudies, publicApiUrl } from '@/lib/api';
 import { excerpt, formatDate, isoDate } from '@/lib/format';
 import { getUi, hasBangla, label, localePath, localizeCaseStudy } from '@/lib/i18n';
 import { SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
@@ -112,9 +112,10 @@ export async function CaseStudyView({ lang = 'en', slug }) {
   ]);
 
   // Internal links: same sector first, then shared causes and era. Failures here must never break the page.
-  const [sameSector, latest] = await Promise.all([
+  const [sameSector, latest, hubPaths] = await Promise.all([
     cs.atAGlance?.sector ? listCaseStudies({ sector: cs.atAGlance.sector, limit: 12, ...langParam }).catch(() => null) : null,
     listCaseStudies({ limit: 12, ...langParam }).catch(() => null),
+    lang === 'en' ? getHubPaths() : {}, // sector pages are English only for now
   ]);
   const pool = [...new Map([...(sameSector?.items ?? []), ...(latest?.items ?? [])].map((c) => [c.slug, c])).values()];
   const related = pickRelated(cs, pool);
@@ -132,6 +133,7 @@ export async function CaseStudyView({ lang = 'en', slug }) {
   const lastVerified = formatDate(cs.lastVerifiedAt, ui.dateLocale);
   const title = caseStudyTitle(cs, lang);
   const sector = g.sector ? label(ui, 'sectors', g.sector) : null;
+  const sectorHref = hubPaths[g.sector];
   const city = g.city ? label(ui, 'cities', g.city) : null;
   const lessons = L.lessons.filter((l) => l.text);
   const rawNotes = L.section('researchNotes');
@@ -197,7 +199,18 @@ export async function CaseStudyView({ lang = 'en', slug }) {
           </nav>
           <div className="flex flex-wrap items-center gap-3">
             <Logo src={cs.logoUrl} name={L.name.text} size={48} tone="bg-surface" />
-            <p className="meta">{[sector, city].filter(Boolean).join(' · ') || ui.cs.caseStudy}</p>
+            <p className="meta">
+              {sectorHref ? (
+                <Link href={sectorHref} className="link">
+                  {sector}
+                </Link>
+              ) : (
+                sector
+              )}
+              {sector && city && ' · '}
+              {city}
+              {!sector && !city && ui.cs.caseStudy}
+            </p>
           </div>
           <h1 className="mt-8 text-h1 max-w-[24ch] text-balance break-words">{L.name.text}</h1>
           {L.tagline.text && (
@@ -252,7 +265,7 @@ export async function CaseStudyView({ lang = 'en', slug }) {
 
             <div className="max-w-[68ch] space-y-8">
               {answer && <p className="text-body text-pretty">{answer}</p>}
-              <AtAGlance g={g} lang={lang} />
+              <AtAGlance g={g} sectorHref={sectorHref} lang={lang} />
               <ReasonTags reasons={cs.failureReasons} lang={lang} />
             </div>
 

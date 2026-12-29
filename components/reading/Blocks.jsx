@@ -35,13 +35,22 @@ function Unknown({ ui }) {
   return <span className="text-muted">{ui.unknown}</span>;
 }
 
-/** Two-column fact grid. Every row always shows; missing values read "Unknown". */
-export function AtAGlance({ g = {}, lang = 'en' }) {
+/** Two-column fact grid. Every row always shows; missing values read "Unknown". `sectorHref` links the sector's own page. */
+export function AtAGlance({ g = {}, sectorHref, lang = 'en' }) {
   const ui = getUi(lang);
   const rowsUi = ui.cs.glanceRows;
   const yearsActive = g.foundedYear && g.shutDownYear ? `${g.foundedYear}–${g.shutDownYear}` : g.foundedYear ? `${g.foundedYear}–` : null;
   const rows = [
-    [rowsUi.sector, g.sector ? label(ui, 'sectors', g.sector) : null],
+    [
+      rowsUi.sector,
+      g.sector && sectorHref ? (
+        <Link href={sectorHref} className="link">
+          {label(ui, 'sectors', g.sector)}
+        </Link>
+      ) : g.sector ? (
+        label(ui, 'sectors', g.sector)
+      ) : null,
+    ],
     [rowsUi.city, g.city ? label(ui, 'cities', g.city) : null],
     [rowsUi.yearsActive, yearsActive],
     [rowsUi.lifespan, g.lifespanYears != null ? ui.years(g.lifespanYears) : null],

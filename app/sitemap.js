@@ -1,4 +1,4 @@
-import { getAllPublishedSafe } from '@/lib/api';
+import { getAllPublishedSafe, getSectorHubs } from '@/lib/api';
 import { localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
 
@@ -11,7 +11,7 @@ const pair = (path, extra) => [
 ];
 
 export default async function sitemap() {
-  const all = await getAllPublishedSafe();
+  const [all, hubs] = await Promise.all([getAllPublishedSafe(), getSectorHubs()]);
   const newest = all.reduce((max, cs) => (cs.updatedAt && cs.updatedAt > max ? cs.updatedAt : max), '');
   const lastModified = newest ? new Date(newest) : new Date();
 
@@ -22,6 +22,8 @@ export default async function sitemap() {
     { url: absoluteUrl('/contact'), changeFrequency: 'yearly', priority: 0.3 },
     { url: absoluteUrl('/risk-checker'), changeFrequency: 'monthly', priority: 0.6 },
     { url: absoluteUrl('/privacy-policy'), changeFrequency: 'yearly', priority: 0.2 },
+    // English only, and only sectors with enough published cases to have a page.
+    ...hubs.map((h) => ({ url: absoluteUrl(h.path), lastModified: h.updatedAt ? new Date(h.updatedAt) : undefined, changeFrequency: 'weekly', priority: 0.7 })),
     // Published case studies only (the API never lists drafts). The Bangla page is listed only where a Bangla
     // version exists: an untranslated /bn page is marked noindex, so it does not belong in a sitemap.
     ...all.flatMap((cs) => {

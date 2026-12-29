@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { shade } from '@/lib/heatmap.mjs';
 import { label } from '@/lib/i18n';
 import { useUi } from '@/lib/i18n/useUi';
@@ -24,10 +25,11 @@ function tipPosition(el) {
 
 /**
  * Sectors × causes, with the number of published cases in each cell. Picking a cell filters the list below.
- * @param {{ grids: { all: import('@/lib/heatmap.mjs').Grid, primary: import('@/lib/heatmap.mjs').Grid }, total: number, filters: object,
+ * @param {{ grids: { all: import('@/lib/heatmap.mjs').Grid, primary: import('@/lib/heatmap.mjs').Grid },
+ *   hubPaths?: Record<string, string>, total: number, filters: object,
  *   onPick: (cell: { sector: string, cause: string } | null) => void, onPrimaryOnly: (on: boolean) => void }} props
  */
-export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
+export function Heatmap({ grids, hubPaths = {}, total, filters, onPick, onPrimaryOnly }) {
   const { ui } = useUi();
   const t = ui.heatmap;
   const primaryOnly = filters.weight === 'primary';
@@ -129,7 +131,13 @@ export function Heatmap({ grids, total, filters, onPick, onPrimaryOnly }) {
                     scope="row"
                     className="sticky left-0 z-20 w-28 min-w-28 bg-paper pr-3 text-left text-small leading-tight font-medium sm:w-40 sm:min-w-40"
                   >
-                    {sectorName(sector)}
+                    {hubPaths[sector] ? (
+                      <Link href={hubPaths[sector]} className="link inline-flex min-h-11 min-w-11 items-center">
+                        {sectorName(sector)}
+                      </Link>
+                    ) : (
+                      sectorName(sector)
+                    )}
                   </th>
                   {columns.map((cause, c) => {
                     const id = `${r}:${c}`;
