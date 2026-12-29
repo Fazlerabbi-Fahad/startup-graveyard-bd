@@ -4,7 +4,6 @@ import { reasonHref, sectorHref } from '@/lib/format';
 import { getUi, label, localePath } from '@/lib/i18n';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
 import { hubHeading } from '@/lib/sectorHubs.mjs';
-import { SITE_NAME, SITE_NAME_FULL, absoluteUrl } from '@/lib/site';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { CountUp } from '@/components/CountUp';
 import { SearchBox } from '@/components/SearchBox';
